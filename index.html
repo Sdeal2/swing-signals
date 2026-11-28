@@ -5,82 +5,120 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swing Signals</title>
 <style>
-:root{--bg:#f6f7f4;--card:#fff;--ink:#17201a;--mute:#5d6a60;--line:#dfe3dc;--buy:#1c7a3e;--sell:#b3261e;--hold:#8a6a00}
-@media(prefers-color-scheme:dark){:root{--bg:#101512;--card:#18201b;--ink:#e8eee9;--mute:#9aa89d;--line:#2a352d;--buy:#52c07a;--sell:#f27a72;--hold:#e0bf50}}
+:root{--bg:#f4f6f3;--card:#fff;--ink:#17201a;--mute:#5d6a60;--line:#dfe3dc;--buy:#1c7a3e;--sell:#b3261e;--hold:#8a6a00}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1310;--card:#18201b;--ink:#e8eee9;--mute:#9aa89d;--line:#2a352d;--buy:#52c07a;--sell:#f27a72;--hold:#e0bf50}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:12px;max-width:640px;margin-inline:auto}
-h1{font-size:1.25rem;margin:0}.brand{display:flex;align-items:center;gap:10px;margin:4px 0}label{display:block;font-size:.8rem;color:var(--mute)}
-.mute{color:var(--mute);font-size:.85rem}
-nav{display:flex;gap:8px;margin:12px 0}
-nav button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:12px 12px 40px;max-width:640px;margin-inline:auto}
+h1{font-size:1.25rem;margin:0}h2{font-size:1rem;margin:16px 0 8px}
+.brand{display:flex;align-items:center;gap:10px;margin:4px 0}
+.mute{color:var(--mute);font-size:.85rem}.id .mute{display:block}
+nav{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}
+nav button{flex:1;padding:10px 4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit;font-size:.9rem}
 nav button.on{border-color:var(--ink);font-weight:700}
-.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
-.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tag{font-weight:700}.BUY{color:var(--buy)}.SELL{color:var(--sell)}.HOLD,.WATCH{color:var(--hold)}
-.n{font-size:.82rem;color:var(--mute);margin-top:6px}
-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
-input,button.add{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;width:100%}
-button.add{grid-column:1/-1;background:var(--ink);color:var(--bg);font-weight:700}
-button.x{background:none;border:0;color:var(--mute);font:inherit}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.id{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex:none}
+.tag{font-weight:700}.BUY,.up{color:var(--buy)}.SELL,.dn{color:var(--sell)}.HOLD,.WATCH{color:var(--hold)}
+.n{font-size:.82rem;color:var(--mute);margin-top:6px}.m{margin:8px 0 2px}
+.big{font-size:1.4rem;font-weight:700}.big small{font-size:.85rem}
+.grid,.sum,.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.full{grid-column:1/-1}
+label{display:block;font-size:.8rem;color:var(--mute)}
+input{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-height:46px}
+button.add{padding:12px;border:0;border-radius:8px;background:var(--buy);color:#fff;font:inherit;font-weight:700;width:100%}
+button.x{background:none;border:0;color:var(--mute);font:inherit;padding:6px 0}
+.opt{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit}
 :focus-visible{outline:2px solid var(--buy);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--buy)"/><path d="M6 22l7-7 5 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Swing Signals</h1></div>
 <div class="mute" id="upd">Loading…</div>
-<nav><button id="tb" class="on">BUY list</button><button id="tp">My portfolio</button></nav>
-<section id="buy"></section>
-<section id="pf" hidden>
-<form id="f">
-<input id="sy" placeholder="Stock (e.g. TCS)" required>
-<input id="qt" type="number" min="1" placeholder="Quantity" required>
-<label>Buy date<input id="dt" type="date" required></label>
-<input id="pr" type="number" step="0.01" min="0" placeholder="Buy price ₹" required>
+<nav><button id="t0" class="on">Home</button><button id="t1">BUY list</button><button id="t2">Portfolio</button></nav>
+<section id="s0"></section>
+<section id="s1" hidden></section>
+<section id="s2" hidden>
+<div class="c">
+<input id="q" placeholder="Search stock or company name" autocomplete="off">
+<div id="res"></div>
+<form id="f" hidden>
+<div class="r"><b id="sel"></b><button type="button" class="x" id="chg">Change</button></div>
+<div class="g2"><label>Quantity<input id="qt" type="number" min="1" required></label><label>Buy price ₹<input id="pr" type="number" step="0.01" min="0" required></label>
+<label class="full">Buy date<input id="dt" type="date" required></label></div>
 <button class="add">Add to portfolio</button>
-</form>
+</form></div>
 <div id="list"></div>
 </section>
 <p class="mute">Signals are indications, not guarantees. Do your own research before buying.</p>
 <script>
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D={stocks:[]},P=[];
+let D={stocks:[]},P=[],SEL=null;
 try{P=JSON.parse(localStorage.getItem('pf')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('pf',JSON.stringify(P))}catch(e){}};
-const newsHtml=s=>(s.news||[]).map(n=>'<div class="n">• '+esc(n)+'</div>').join('');
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const px=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg=n=>(n>=0?'+':'−')+inr(Math.abs(n));
+const cl=n=>n>=0?'up':'dn';
+const av=t=>`<div class="av" style="background:hsl(${[...t].reduce((x,c)=>(x*31+c.charCodeAt(0))%360,0)} 45% 36%)">${esc(t.slice(0,2))}</div>`;
+const who=(y,n)=>`<div class="id">${av(y)}<div><b>${esc(y)}</b><span class="mute">${esc(n||'')}</span></div></div>`;
+const news=s=>(s.news||[]).map(n=>'<div class="n">• '+esc(n)+'</div>').join('');
 
 function judge(h,s){
   const pnl=(s.close/h.price-1)*100,days=Math.floor((Date.now()-new Date(h.date))/864e5);
   let stop=h.price*0.92;
   if(pnl>=10)stop=Math.max(stop,s.sma50);
-  if(s.close<stop)return['SELL','Closed below stop-loss ₹'+stop.toFixed(0),stop,pnl,days];
+  if(s.close<stop)return['SELL','Closed below stop-loss '+px(stop),stop,pnl,days];
   if(s.rsi_max10>=80&&s.rsi<=75)return['SELL','RSI fell from 80+ to '+s.rsi+': momentum fading, consider booking profit',stop,pnl,days];
   if(days>75&&pnl<=0)return['SELL','Held over 75 days with no profit: time stop',stop,pnl,days];
   if(pnl>0&&s.vol_ratio<0.7&&s.close>=s.high60*0.98)return['WATCH','Price near high but volume is low: weak rally, tighten the stop',stop,pnl,days];
-  return['HOLD','Trend intact. Stop-loss ₹'+stop.toFixed(0),stop,pnl,days];
+  return['HOLD','Trend intact. Stop-loss '+px(stop),stop,pnl,days];
 }
+function calc(){let inv=0,cur=0,day=0;
+  const hs=P.map((h,i)=>{const s=D.stocks.find(x=>x.symbol===h.symbol);if(!s)return{h,i};
+    const[a,w,,pnl,days]=judge(h,s),iv=h.price*h.qty,cv=s.close*h.qty,d=(s.close-s.prev)*h.qty;
+    inv+=iv;cur+=cv;day+=d;return{h,i,s,a,w,pnl,days,iv,cv,d}});
+  return{hs,inv,cur,day}}
+const sumH=c=>c.inv?`<div class="c sum"><div><span class="mute">Current value</span><div class="big">${inr(c.cur)}</div></div>
+<div><span class="mute">Total P&amp;L</span><div class="big ${cl(c.cur-c.inv)}">${sg(c.cur-c.inv)} <small>${((c.cur/c.inv-1)*100).toFixed(1)}%</small></div></div>
+<div><span class="mute">Invested</span><div>${inr(c.inv)}</div></div><div><span class="mute">Today</span><div class="${cl(c.day)}">${sg(c.day)}</div></div></div>`:'';
+const holdH=o=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="x" data-i="${o.i}">Remove</button></div>`:
+`<div class="c"><div class="r">${who(o.h.symbol,o.s.name)}<span class="tag ${o.a}">${o.a}</span></div>
+<div class="grid"><div><span class="mute">Invested</span><br>${inr(o.iv)}</div><div><span class="mute">Current value</span><br>${inr(o.cv)}</div>
+<div><span class="mute">P&amp;L</span><br><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div><div><span class="mute">Today</span><br><span class="${cl(o.d)}">${sg(o.d)}</span></div></div>
+<div class="n">${o.h.qty} shares · avg ${px(o.h.price)} · LTP ${px(o.s.close)} · ${o.days} days held</div><div>${esc(o.w)}</div>${news(o.s)}
+<button class="x" data-i="${o.i}">Remove</button></div>`;
+const buyH=s=>`<div class="c"><div class="r">${who(s.symbol,s.name)}<span class="tag BUY">BUY</span></div>
+<div class="m">${px(s.close)} · Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>
+<div class="n">Suggested stop-loss ${px(s.stop)}</div>${news(s)}</div>`;
 
 function render(){
   if(D.updated)$('#upd').textContent='Data as of: '+D.updated;
-  const b=D.stocks.filter(s=>s.buy);
-  $('#buy').innerHTML=b.length?b.map(s=>`<div class="c"><div class="r"><b>${esc(s.symbol)}</b><span class="tag BUY">BUY</span></div>
-<div>₹${s.close} · Mkt cap ₹${(s.mcap_cr||0).toLocaleString("en-IN")} Cr · RSI ${s.rsi} · Volume ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>
-<div class="n">Suggested stop-loss ₹${s.stop}</div>${newsHtml(s)}</div>`).join(''):'<div class="c">No BUY setups today.</div>';
-  $('#list').innerHTML=P.length?P.map((h,i)=>{
-    const s=D.stocks.find(x=>x.symbol===h.symbol);
-    if(!s)return`<div class="c"><b>${esc(h.symbol)}</b>  has no data. Add it to stocks.txt. <button class="x" data-i="${i}">Remove</button></div>`;
-    const [a,w,,pnl,days]=judge(h,s);
-    return`<div class="c"><div class="r"><b>${esc(h.symbol)}</b><span class="tag ${a}">${a}</span></div>
-<div>${h.qty} shares · bought ₹${h.price} · now ₹${s.close} (${pnl>=0?'+':''}${pnl.toFixed(1)}%) · ${days} days</div><div>${esc(w)}</div>${newsHtml(s)}
-<button class="x" data-i="${i}">Remove</button></div>`}).join(''):'<div class="c">No stocks added yet.</div>';
+  const c=calc(),b=D.stocks.filter(s=>s.buy),att=c.hs.filter(o=>o.s&&(o.a==='SELL'||o.a==='WATCH'));
+  const nodata=D.stocks.length?'':'<div class="c">No market data yet. In GitHub open Actions, then daily-scan, then Run workflow.</div>';
+  $('#s0').innerHTML=nodata+sumH(c)+(att.length?'<h2>Needs your attention</h2>'+att.map(holdH).join(''):'')+
+    '<h2>New BUY signals</h2>'+(b.length?b.slice(0,5).map(buyH).join(''):'<div class="c">No BUY setups today.</div>');
+  $('#s1').innerHTML=b.length?b.map(buyH).join(''):'<div class="c">No BUY setups today.</div>';
+  $('#list').innerHTML=sumH(c)+(c.hs.length?c.hs.map(holdH).join(''):'<div class="c">No stocks added yet.</div>');
 }
-function tab(p){$('#buy').hidden=p;$('#pf').hidden=!p;$('#tb').classList.toggle('on',!p);$('#tp').classList.toggle('on',p)}
-$('#tb').onclick=()=>tab(false);$('#tp').onclick=()=>tab(true);
+function tab(n){[0,1,2].forEach(i=>{$('#s'+i).hidden=i!==n;$('#t'+i).classList.toggle('on',i===n)})}
+[0,1,2].forEach(i=>$('#t'+i).onclick=()=>tab(i));
+
+function pick(sym,name){SEL={symbol:sym,name};$('#sel').textContent=sym+(name&&name!==sym?' · '+name:'');
+  $('#res').innerHTML='';$('#q').hidden=true;$('#f').hidden=false;$('#dt').value=new Date().toISOString().slice(0,10)}
+$('#q').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase();if(q.length<1){$('#res').innerHTML='';return}
+  const m=D.stocks.filter(s=>s.symbol.toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)).slice(0,8);
+  $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).join('')+
+    (q.length>1?`<button class="opt" data-s="${esc(q.toUpperCase())}" data-n=""><span class="mute">Add “${esc(q.toUpperCase())}” manually</span></button>`:'');
+};
+$('#res').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.s,b.dataset.n)};
+$('#chg').onclick=()=>{SEL=null;$('#f').hidden=true;$('#q').hidden=false;$('#q').value='';$('#q').focus()};
 $('#f').onsubmit=e=>{e.preventDefault();
-  P.push({symbol:$('#sy').value.trim().toUpperCase(),qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
-  save();e.target.reset();render()};
-$('#list').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){P.splice(i,1);save();render()}};
-fetch('signals.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet. Run the daily-scan workflow in GitHub Actions.'});
+  P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
+  save();e.target.reset();$('#chg').onclick();render()};
+document.body.onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined&&e.target.classList.contains('x')){P.splice(i,1);save();render()}};
+fetch('signals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet'});
 </script>
 </body>
 </html>
