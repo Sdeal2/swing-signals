@@ -9,7 +9,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#101512;--card:#18201b;--ink:#e8eee9;--mute:#9aa89d;--line:#2a352d;--buy:#52c07a;--sell:#f27a72;--hold:#e0bf50}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:12px;max-width:640px;margin-inline:auto}
-h1{font-size:1.2rem;margin:4px 0}
+h1{font-size:1.25rem;margin:0}.brand{display:flex;align-items:center;gap:10px;margin:4px 0}label{display:block;font-size:.8rem;color:var(--mute)}
 .mute{color:var(--mute);font-size:.85rem}
 nav{display:flex;gap:8px;margin:12px 0}
 nav button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit}
@@ -26,7 +26,7 @@ button.x{background:none;border:0;color:var(--mute);font:inherit}
 </style>
 </head>
 <body>
-<h1>Swing Signals</h1>
+<div class="brand"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--buy)"/><path d="M6 22l7-7 5 5 8-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>Swing Signals</h1></div>
 <div class="mute" id="upd">Loading…</div>
 <nav><button id="tb" class="on">BUY list</button><button id="tp">My portfolio</button></nav>
 <section id="buy"></section>
@@ -34,7 +34,7 @@ button.x{background:none;border:0;color:var(--mute);font:inherit}
 <form id="f">
 <input id="sy" placeholder="Stock (e.g. TCS)" required>
 <input id="qt" type="number" min="1" placeholder="Quantity" required>
-<input id="dt" type="date" required>
+<label>Buy date<input id="dt" type="date" required></label>
 <input id="pr" type="number" step="0.01" min="0" placeholder="Buy price ₹" required>
 <button class="add">Add to portfolio</button>
 </form>
@@ -61,7 +61,7 @@ function judge(h,s){
 }
 
 function render(){
-  $('#upd').textContent='Data as of: '+(D.updated||'—');
+  if(D.updated)$('#upd').textContent='Data as of: '+D.updated;
   const b=D.stocks.filter(s=>s.buy);
   $('#buy').innerHTML=b.length?b.map(s=>`<div class="c"><div class="r"><b>${esc(s.symbol)}</b><span class="tag BUY">BUY</span></div>
 <div>₹${s.close} · Mkt cap ₹${(s.mcap_cr||0).toLocaleString("en-IN")} Cr · RSI ${s.rsi} · Volume ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>
@@ -80,7 +80,7 @@ $('#f').onsubmit=e=>{e.preventDefault();
   P.push({symbol:$('#sy').value.trim().toUpperCase(),qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
   save();e.target.reset();render()};
 $('#list').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){P.splice(i,1);save();render()}};
-fetch('signals.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#upd').textContent='signals.json not found';render()});
+fetch('signals.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet. Run the daily-scan workflow in GitHub Actions.'});
 </script>
 </body>
 </html>
