@@ -1,0 +1,32 @@
+# Optional. The scanner already covers all Nifty 500 stocks.
+# Add only stocks you hold that are NOT in Nifty 500 (one NSE symbol per line).
+# Names listed here also get news headlines.
+RELIANCE
+TCS
+HDFCBANK
+ICICIBANK
+INFY
+SBIN
+BHARTIARTL
+ITC
+LT
+AXISBANK
+KOTAKBANK
+HINDUNILVR
+MARUTI
+SUNPHARMA
+TATAMOTORS
+TATASTEEL
+BAJFINANCE
+ASIANPAINT
+TITAN
+NTPC
+POWERGRID
+ONGC
+COALINDIA
+M&M
+ADANIPORTS
+HAL
+DIXON
+TRENT
+BEL

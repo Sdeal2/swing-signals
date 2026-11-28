@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swing Signals</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#17201a;--mute:#5d6a60;--line:#dfe3dc;--buy:#1c7a3e;--sell:#b3261e;--hold:#8a6a00}
+@media(prefers-color-scheme:dark){:root{--bg:#101512;--card:#18201b;--ink:#e8eee9;--mute:#9aa89d;--line:#2a352d;--buy:#52c07a;--sell:#f27a72;--hold:#e0bf50}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:12px;max-width:640px;margin-inline:auto}
+h1{font-size:1.2rem;margin:4px 0}
+.mute{color:var(--mute);font-size:.85rem}
+nav{display:flex;gap:8px;margin:12px 0}
+nav button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;font:inherit}
+nav button.on{border-color:var(--ink);font-weight:700}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.r{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{font-weight:700}.BUY{color:var(--buy)}.SELL{color:var(--sell)}.HOLD,.WATCH{color:var(--hold)}
+.n{font-size:.82rem;color:var(--mute);margin-top:6px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+input,button.add{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;width:100%}
+button.add{grid-column:1/-1;background:var(--ink);color:var(--bg);font-weight:700}
+button.x{background:none;border:0;color:var(--mute);font:inherit}
+:focus-visible{outline:2px solid var(--buy);outline-offset:2px}
+</style>
+</head>
+<body>
+<h1>Swing Signals</h1>
+<div class="mute" id="upd">Loading…</div>
+<nav><button id="tb" class="on">BUY list</button><button id="tp">My portfolio</button></nav>
+<section id="buy"></section>
+<section id="pf" hidden>
+<form id="f">
+<input id="sy" placeholder="Stock (e.g. TCS)" required>
+<input id="qt" type="number" min="1" placeholder="Quantity" required>
+<input id="dt" type="date" required>
+<input id="pr" type="number" step="0.01" min="0" placeholder="Buy price ₹" required>
+<button class="add">Add to portfolio</button>
+</form>
+<div id="list"></div>
+</section>
+<p class="mute">Signals are indications, not guarantees. Do your own research before buying.</p>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D={stocks:[]},P=[];
+try{P=JSON.parse(localStorage.getItem('pf')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('pf',JSON.stringify(P))}catch(e){}};
+const newsHtml=s=>(s.news||[]).map(n=>'<div class="n">• '+esc(n)+'</div>').join('');
+
+function judge(h,s){
+  const pnl=(s.close/h.price-1)*100,days=Math.floor((Date.now()-new Date(h.date))/864e5);
+  let stop=h.price*0.92;
+  if(pnl>=10)stop=Math.max(stop,s.sma50);
+  if(s.close<stop)return['SELL','Closed below stop-loss ₹'+stop.toFixed(0),stop,pnl,days];
+  if(s.rsi_max10>=80&&s.rsi<=75)return['SELL','RSI fell from 80+ to '+s.rsi+': momentum fading, consider booking profit',stop,pnl,days];
+  if(days>75&&pnl<=0)return['SELL','Held over 75 days with no profit: time stop',stop,pnl,days];
+  if(pnl>0&&s.vol_ratio<0.7&&s.close>=s.high60*0.98)return['WATCH','Price near high but volume is low: weak rally, tighten the stop',stop,pnl,days];
+  return['HOLD','Trend intact. Stop-loss ₹'+stop.toFixed(0),stop,pnl,days];
+}
+
+function render(){
+  $('#upd').textContent='Data as of: '+(D.updated||'—');
+  const b=D.stocks.filter(s=>s.buy);
+  $('#buy').innerHTML=b.length?b.map(s=>`<div class="c"><div class="r"><b>${esc(s.symbol)}</b><span class="tag BUY">BUY</span></div>
+<div>₹${s.close} · Mkt cap ₹${(s.mcap_cr||0).toLocaleString("en-IN")} Cr · RSI ${s.rsi} · Volume ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>
+<div class="n">Suggested stop-loss ₹${s.stop}</div>${newsHtml(s)}</div>`).join(''):'<div class="c">No BUY setups today.</div>';
+  $('#list').innerHTML=P.length?P.map((h,i)=>{
+    const s=D.stocks.find(x=>x.symbol===h.symbol);
+    if(!s)return`<div class="c"><b>${esc(h.symbol)}</b>  has no data. Add it to stocks.txt. <button class="x" data-i="${i}">Remove</button></div>`;
+    const [a,w,,pnl,days]=judge(h,s);
+    return`<div class="c"><div class="r"><b>${esc(h.symbol)}</b><span class="tag ${a}">${a}</span></div>
+<div>${h.qty} shares · bought ₹${h.price} · now ₹${s.close} (${pnl>=0?'+':''}${pnl.toFixed(1)}%) · ${days} days</div><div>${esc(w)}</div>${newsHtml(s)}
+<button class="x" data-i="${i}">Remove</button></div>`}).join(''):'<div class="c">No stocks added yet.</div>';
+}
+function tab(p){$('#buy').hidden=p;$('#pf').hidden=!p;$('#tb').classList.toggle('on',!p);$('#tp').classList.toggle('on',p)}
+$('#tb').onclick=()=>tab(false);$('#tp').onclick=()=>tab(true);
+$('#f').onsubmit=e=>{e.preventDefault();
+  P.push({symbol:$('#sy').value.trim().toUpperCase(),qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
+  save();e.target.reset();render()};
+$('#list').onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){P.splice(i,1);save();render()}};
+fetch('signals.json').then(r=>r.json()).then(d=>{D=d;render()}).catch(()=>{$('#upd').textContent='signals.json not found';render()});
+</script>
+</body>
+</html>
