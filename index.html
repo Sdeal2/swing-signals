@@ -29,6 +29,7 @@ button.add{padding:12px;border:0;border-radius:8px;background:var(--buy);color:#
 button.x{background:none;border:0;color:var(--mute);font:inherit;padding:6px 0}
 .opt{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit}
 :focus-visible{outline:2px solid var(--buy);outline-offset:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{margin:0;cursor:pointer}.mb{background:none;border:0;color:var(--mute);font:inherit;font-size:.85rem;padding:8px 0 0;display:block}
 </style>
 </head>
 <body>
@@ -82,22 +83,27 @@ function calc(){let inv=0,cur=0,day=0;
 const sumH=c=>c.inv?`<div class="c sum"><div><span class="mute">Current value</span><div class="big">${inr(c.cur)}</div></div>
 <div><span class="mute">Total P&amp;L</span><div class="big ${cl(c.cur-c.inv)}">${sg(c.cur-c.inv)} <small>${((c.cur/c.inv-1)*100).toFixed(1)}%</small></div></div>
 <div><span class="mute">Invested</span><div>${inr(c.inv)}</div></div><div><span class="mute">Today</span><div class="${cl(c.day)}">${sg(c.day)}</div></div></div>`:'';
-const holdH=o=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="x" data-i="${o.i}">Remove</button></div>`:
+const more=(inner)=>`<button class="mb">More ⋯</button><div class="more" hidden>${inner}</div>`;
+const holdH=o=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="mb" data-i="${o.i}">Remove</button></div>`:
 `<div class="c"><div class="r">${who(o.h.symbol,o.s.name)}<span class="tag ${o.a}">${o.a}</span></div>
-<div class="grid"><div><span class="mute">Invested</span><br>${inr(o.iv)}</div><div><span class="mute">Current value</span><br>${inr(o.cv)}</div>
-<div><span class="mute">P&amp;L</span><br><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div><div><span class="mute">Today</span><br><span class="${cl(o.d)}">${sg(o.d)}</span></div></div>
-<div class="n">${o.h.qty} shares · avg ${px(o.h.price)} · LTP ${px(o.s.close)} · ${o.days} days held</div><div>${esc(o.w)}</div>${news(o.s)}
-<button class="x" data-i="${o.i}">Remove</button></div>`;
+<div class="r m"><span>${px(o.s.close)} <span class="mute">LTP</span></span><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div>
+${more(`<div class="grid"><div><span class="mute">Invested</span><br>${inr(o.iv)}</div><div><span class="mute">Current value</span><br>${inr(o.cv)}</div>
+<div><span class="mute">Today</span><br><span class="${cl(o.d)}">${sg(o.d)}</span></div><div><span class="mute">Held</span><br>${o.days} days</div></div>
+<div class="n">${o.h.qty} shares · avg ${px(o.h.price)}</div><div>${esc(o.w)}</div>${news(o.s)}<button class="mb" data-i="${o.i}">Remove</button>`)}</div>`;
 const buyH=s=>`<div class="c"><div class="r">${who(s.symbol,s.name)}<span class="tag BUY">BUY</span></div>
-<div class="m">${px(s.close)} · Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>
-<div class="n">Suggested stop-loss ${px(s.stop)}</div>${news(s)}</div>`;
+<div class="r m"><span>${px(s.close)}</span><span class="mute">Stop ${px(s.stop)}</span></div>
+${more(`<div class="m">Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>${news(s)}`)}</div>`;
 
+let BT=null;
+const btH=()=>{if(!BT||!BT.all)return'';const a=BT.all,row=(n,x)=>x?`<div class="n">${n}: ${x.trades} trades · win ${x.win_rate}% · avg win +${x.avg_win}% / loss ${x.avg_loss}% · ${x.expectancy}% per trade</div>`:'';
+return`<h2>Strategy check (past ${BT.years} years)</h2><div class="c"><div class="r"><b>${a.win_rate}% win rate</b><b class="${cl(a.expectancy)}">${a.expectancy>=0?'+':''}${a.expectancy}% per trade</b></div>
+<div class="mute">${a.trades} trades · avg hold ${a.avg_days} days · after 0.3% costs</div>${more(row('Older half',BT.first_half)+row('Recent half',BT.second_half)+`<div class="n">Avg win +${a.avg_win}% vs avg loss ${a.avg_loss}%. Nifty buy-and-hold: ${BT.nifty_cagr}% a year. Past results do not guarantee future results.</div>`)}</div>`};
 function render(){
   if(D.updated)$('#upd').textContent='Data as of: '+D.updated;
   const c=calc(),b=D.stocks.filter(s=>s.buy),att=c.hs.filter(o=>o.s&&(o.a==='SELL'||o.a==='WATCH'));
   const nodata=D.stocks.length?'':'<div class="c">No market data yet. In GitHub open Actions, then daily-scan, then Run workflow.</div>';
-  $('#s0').innerHTML=nodata+sumH(c)+(att.length?'<h2>Needs your attention</h2>'+att.map(holdH).join(''):'')+
-    '<h2>New BUY signals</h2>'+(b.length?b.slice(0,5).map(buyH).join(''):'<div class="c">No BUY setups today.</div>');
+  $('#s0').innerHTML=nodata+`<div class="tiles"><div class="c tile" data-go="1"><div class="big">${b.length}</div><span class="mute">BUY signals</span></div><div class="c tile" data-go="2"><div class="big">${P.length}</div><span class="mute">Holdings</span></div></div>`+btH()+
+    (att.length?'<h2>Needs your attention</h2>'+att.map(holdH).join(''):(P.length&&D.stocks.length?'<div class="c">No holdings need action today.</div>':''));
   $('#s1').innerHTML=b.length?b.map(buyH).join(''):'<div class="c">No BUY setups today.</div>';
   $('#list').innerHTML=sumH(c)+(c.hs.length?c.hs.map(holdH).join(''):'<div class="c">No stocks added yet.</div>');
 }
@@ -117,7 +123,11 @@ $('#chg').onclick=()=>{SEL=null;$('#f').hidden=true;$('#q').hidden=false;$('#q')
 $('#f').onsubmit=e=>{e.preventDefault();
   P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
   save();e.target.reset();$('#chg').onclick();render()};
-document.body.onclick=e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined&&e.target.classList.contains('x')){P.splice(i,1);save();render()}};
+document.body.onclick=e=>{const t=e.target;
+  if(t.dataset.i!==undefined&&t.classList.contains('mb')){P.splice(t.dataset.i,1);save();render();return}
+  if(t.classList.contains('mb')){const m=t.nextElementSibling;m.hidden=!m.hidden;t.textContent=m.hidden?'More ⋯':'Less';return}
+  const g=t.closest('[data-go]');if(g)tab(+g.dataset.go)};
+fetch('backtest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{BT=d;render()}).catch(()=>{});
 fetch('signals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet'});
 </script>
 </body>
