@@ -1,7 +1,8 @@
 name: daily-scan
 on:
   schedule:
-    - cron: "30 11 * * 1-5"
+    - cron: "30 11 * * 1-5"   # 5:00 PM IST, Mon-Fri
+    - cron: "30 13 * * 1-5"   # 7:00 PM IST backup (GitHub sometimes skips/delays runs)
   workflow_dispatch:
 permissions:
   contents: write
@@ -15,9 +16,12 @@ jobs:
           python-version: "3.11"
       - run: pip install yfinance pandas
       - run: python scanner.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - run: |
           git config user.name "scanner"
           git config user.email "scanner@users.noreply.github.com"
           git add signals.json
           git commit -m "daily signals" || echo "no changes"
+          git pull --rebase
           git push
