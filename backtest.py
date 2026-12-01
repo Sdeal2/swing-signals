@@ -1,11 +1,13 @@
 import json, datetime
+from collections import defaultdict
 import numpy as np, pandas as pd, yfinance as yf
 from scanner import nifty500, extras, rsi, MIN_PRICE
 
-COST = 0.003  # round-trip cost per trade (brokerage, taxes, slippage)
+COST = 0.003   # round-trip cost per trade (brokerage, taxes, slippage)
+SLOTS = 12     # max stocks held at the same time in the portfolio test
 
 
-def trades_for(df):
+def trades_for(sym, df):
     df = df.dropna()
     if len(df) < 260:
         return []
@@ -36,7 +38,8 @@ def trades_for(df):
             j += 1
         if xp is None:
             xp, j = cl[n - 1], n - 2
-        out.append((idx[ei], xp / ep - 1 - COST, j + 1 - ei))
+        out.append(dict(sym=sym, ei=idx[ei], xi=idx[j + 1], ep=ep, xp=xp, days=j + 1 - ei,
+                        ret=xp / ep - 1 - COST, path=dict(zip(idx[ei:j + 2], cl[ei:j + 2]))))
         i = j + 1
     return out
 
@@ -44,14 +47,37 @@ def trades_for(df):
 def stats(t):
     if not t:
         return None
-    r = np.array([x[1] for x in t]) * 100
+    r = np.array([x["ret"] for x in t]) * 100
     w, l = r[r > 0], r[r <= 0]
     return dict(trades=len(r), win_rate=round(len(w) / len(r) * 100, 1),
                 avg_win=round(float(w.mean()), 1) if len(w) else 0,
                 avg_loss=round(float(l.mean()), 1) if len(l) else 0,
                 expectancy=round(float(r.mean()), 2),
                 profit_factor=round(float(w.sum() / -l.sum()), 2) if l.sum() < 0 else None,
-                avg_days=int(np.mean([x[2] for x in t])))
+                avg_days=int(np.mean([x["days"] for x in t])))
+
+
+def simulate(trades, dates, slots=SLOTS):
+    """Real-portfolio test: at most `slots` stocks at once, equal money in each."""
+    by_entry = defaultdict(list)
+    for t in trades:
+        by_entry[t["ei"]].append(t)
+    cash, held, curve = 1.0, [], []
+    for d in dates:
+        for p in [p for p in held if p["t"]["xi"] <= d]:
+            cash += p["units"] * p["t"]["xp"] * (1 - COST)
+            held.remove(p)
+        for p in held:
+            p["last"] = p["t"]["path"].get(d, p["last"])
+        eq = cash + sum(p["units"] * p["last"] for p in held)
+        for t in by_entry.get(d, []):
+            if len(held) < slots and all(p["t"]["sym"] != t["sym"] for p in held):
+                size = min(eq / slots, cash)
+                if size > 0:
+                    cash -= size
+                    held.append(dict(t=t, units=size / t["ep"], last=t["ep"]))
+        curve.append(cash + sum(p["units"] * p["last"] for p in held))
+    return np.array(curve)
 
 
 def main():
@@ -61,18 +87,27 @@ def main():
     allt = []
     for s in syms:
         try:
-            allt += trades_for(data[s + ".NS"])
+            allt += trades_for(s, data[s + ".NS"])
         except Exception as e:
             print("skip", s, e)
-    allt.sort(key=lambda x: x[0])
+    allt.sort(key=lambda x: x["ei"])
     mid = len(allt) // 2
     nf = yf.download("^NSEI", period="10y", auto_adjust=True, progress=False)["Close"].squeeze().dropna()
     yrs = (nf.index[-1] - nf.index[0]).days / 365.25
+    eq = simulate(allt, list(nf.index))
+    nn = nf.values / nf.values[0]
+    dd = lambda a: round(float((a / np.maximum.accumulate(a) - 1).min() * 100), 1)
+    cagr = lambda a: round(float((a[-1] / a[0]) ** (1 / yrs) - 1) * 100, 1)
+    step = max(1, len(eq) // 120)
     res = dict(updated=datetime.datetime.utcnow().strftime("%Y-%m-%d"), years=round(yrs),
                all=stats(allt), first_half=stats(allt[:mid]), second_half=stats(allt[mid:]),
-               nifty_cagr=round(((nf.iloc[-1] / nf.iloc[0]) ** (1 / yrs) - 1) * 100, 1))
+               nifty_cagr=cagr(nn),
+               portfolio=dict(slots=SLOTS, cagr=cagr(eq), max_dd=dd(eq), nifty_cagr=cagr(nn), nifty_dd=dd(nn),
+                              final=round(float(eq[-1]), 2)),
+               curve=[round(float(x) * 100, 1) for x in eq[::step]],
+               nifty_curve=[round(float(x) * 100, 1) for x in nn[::step]])
     json.dump(res, open("backtest.json", "w"), indent=1)
-    print(res)
+    print({k: v for k, v in res.items() if k not in ("curve", "nifty_curve")})
 
 
 if __name__ == "__main__":
