@@ -1,152 +1,186 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swing Signals</title>
 <style>
-:root{--bg:#f3f6fd;--card:#fff;--ink:#0f1b3d;--mute:#5b6786;--line:#e3e8f4;--pri:#1458f0;--buy:#12a150;--sell:#e11d2e;--hold:#b7791f;--sh:0 2px 10px #1e3a8a14}
-@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#151c33;--ink:#eaf0ff;--mute:#9aa7c7;--line:#26304f;--pri:#4f86ff;--buy:#3ddc84;--sell:#ff6b75;--hold:#f0c050;--sh:none}}
+:root{--bg:#f2f5fb;--card:#fff;--ink:#111a2e;--mute:#64708a;--line:#e3e8f1;--pri:#1a5fe0;--buy:#12894a;--sell:#d92d20;--hold:#a16207;--sh:0 1px 3px rgba(20,40,90,.08),0 4px 14px rgba(20,40,90,.05)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--ink:#e8edf7;--mute:#93a0b8;--line:#223049;--pri:#5b92ff;--buy:#4cc38a;--sell:#ff7a70;--hold:#e5be5a;--sh:none}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:12px 12px 86px;max-width:640px;margin-inline:auto}
-button{font:inherit;color:inherit;cursor:pointer}
-.hd{display:flex;align-items:center;gap:12px}.grow{flex:1}
-.logo{width:50px;height:50px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-size:26px;box-shadow:var(--sh)}
-h1{font-size:1.5rem;margin:0;line-height:1.1}
-.ic{position:relative;background:none;border:0;font-size:26px;padding:4px}
-.bd{position:absolute;top:-2px;right:-2px;background:var(--sell);color:#fff;border-radius:99px;font-size:.7rem;padding:0 6px;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:12px 12px 90px;max-width:640px;margin-inline:auto}
+h2{font-size:1rem;margin:16px 0 8px}
+.top{display:flex;align-items:center;gap:10px}.top .t{flex:1}.top b{font-size:1.3rem;display:block}
+.logo{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--sh)}
+.ib{position:relative;background:none;border:0;color:var(--ink);padding:6px;font-size:1.4rem;line-height:1}
+.bd{position:absolute;top:0;right:0;background:var(--sell);color:#fff;border-radius:9px;font-size:.68rem;min-width:17px;height:17px;display:grid;place-items:center;padding:0 4px;font-weight:700}
 .mute{color:var(--mute);font-size:.85rem}.id .mute{display:block}
-.nav{display:flex;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin:14px 0;box-shadow:var(--sh)}
-.nav button{flex:1;border:0;background:none;padding:12px 4px;border-radius:10px;font-weight:600}
-.nav button.on{background:var(--pri);color:#fff}
-.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
-.c.al{border-left:6px solid var(--sell)}.c.warn{background:#fff7e0;color:#5c4400;border-color:#f0d78a}
-.r{display:flex;justify-content:space-between;align-items:center;gap:8px}.m{margin:8px 0}
-.tiles,.grid,.perf{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{margin:0;cursor:pointer;display:flex;gap:12px;align-items:center}
-.big{font-size:1.9rem;font-weight:800;line-height:1}.huge{font-size:2.2rem;font-weight:800;line-height:1.1}.pri{color:var(--pri)}
-.id{display:flex;align-items:center;gap:12px}
-.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;flex:none}
-.tag{font-weight:800;padding:4px 14px;border-radius:6px;color:#fff;background:var(--hold)}.tag.BUY{background:var(--buy)}.tag.SELL{background:var(--sell)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0;box-shadow:var(--sh)}
+.seg button{flex:1;border:0;background:none;color:var(--ink);padding:10px 4px;border-radius:9px;font:inherit;font-size:.92rem}
+.seg button.on{background:var(--pri);color:#fff;font-weight:700}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.c.SELL{border-left:5px solid var(--sell)}.c.WATCH{border-left:5px solid var(--hold)}
+.r{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.id{display:flex;align-items:center;gap:10px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.85rem;flex:none}
+.tag{font-weight:700;padding:3px 10px;border-radius:6px;color:#fff;font-size:.85rem}
+.tag.BUY{background:var(--buy)}.tag.SELL{background:var(--sell)}.tag.HOLD,.tag.WATCH{background:var(--hold)}
 .up{color:var(--buy)}.dn{color:var(--sell)}
-.n{font-size:.85rem;color:var(--mute);margin-top:6px}
-.pill{background:var(--bg);color:var(--pri);padding:6px 12px;border-radius:99px;font-size:.85rem}
-.out{border:1.5px solid var(--pri);color:var(--pri);background:none;border-radius:99px;padding:8px 16px;font-weight:600;margin-top:10px}
-.ai{background:var(--bg);border-radius:12px;padding:10px;margin-top:10px}
-.chip{padding:2px 10px;border-radius:99px;color:#fff;font-weight:700;font-size:.8rem;background:var(--hold)}.chip.LOW{background:var(--buy)}.chip.HIGH{background:var(--sell)}
-.say{margin-top:8px;border:0;border-radius:99px;background:var(--pri);color:#fff;padding:8px 14px;font-weight:600}
-.mb{background:none;border:0;color:var(--mute);font-size:.85rem;padding:8px 0 0;display:block}
-.bt{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;background:var(--card);border-top:1px solid var(--line)}
-.bt div{display:flex;width:100%;max-width:640px}
-.bt button{flex:1;border:0;background:none;padding:8px 2px 12px;font-size:.8rem;color:var(--mute);position:relative}
-.bt button.on{color:var(--pri);font-weight:700}.bt span{display:block;font-size:1.4rem}
-label{display:block;font-size:.8rem;color:var(--mute)}.full{grid-column:1/-1}
-input{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-height:46px}
-button.add{padding:12px;border:0;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;width:100%;margin-top:10px}
-.opt{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none}
-h2{font-size:1.05rem;margin:16px 0 8px}
-</style></head><body>
-<div class="hd"><div class="logo">📈</div><div class="grow"><h1>Swing Signals</h1><div class="mute" id="upd">🕒 Loading…</div></div>
-<button class="ic" data-go="4" aria-label="Alerts">🔔<span class="bd" id="bd" hidden></span></button><button class="ic" data-go="5" aria-label="Settings">⚙️</button></div>
-<div class="nav"><button class="nv on" data-go="0">🏠 Home</button><button class="nv" data-go="1">🛒 BUY List</button><button class="nv" data-go="2">📊 Portfolio</button></div>
-<div id="stale"></div>
-<section id="s0"></section><section id="s1" hidden></section>
-<section id="s2" hidden>
-<div class="c"><input id="q" placeholder="Search stock or company name" autocomplete="off"><div id="res"></div>
-<form id="f" hidden><div class="r"><b id="sel"></b><button type="button" class="mb" id="chg">Change</button></div>
-<div class="grid"><label>Quantity<input id="qt" type="number" min="1" required></label><label>Buy price ₹<input id="pr" type="number" step="0.01" min="0" required></label>
-<label class="full">Buy date<input id="dt" type="date" required></label></div><button class="add">Add to portfolio</button></form></div>
-<div id="list"></div></section>
-<section id="s3" hidden></section><section id="s4" hidden></section><section id="s5" hidden></section>
+.n{font-size:.82rem;color:var(--mute);margin-top:6px}.m{margin:8px 0 2px}
+.big{font-size:1.7rem;font-weight:800;line-height:1.1}.big small{font-size:.85rem;font-weight:600}
+.grid,.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.full{grid-column:1/-1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{cursor:pointer;margin:0}
+label{display:block;font-size:.8rem;color:var(--mute)}
+input,textarea{padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;width:100%;min-height:46px}
+textarea{min-height:80px;margin:8px 0;font-size:.8rem}
+button.add{padding:13px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:700;width:100%}
+.pill{border:1px solid var(--pri);color:var(--pri);background:none;border-radius:20px;padding:7px 16px;font:inherit;font-size:.9rem;margin-top:8px}
+.mb{background:none;border:0;color:var(--pri);font:inherit;font-size:.88rem;padding:8px 0 0;display:block}
+.ai{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;font-size:.92rem}
+.opt{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit}
+footer{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+footer button{flex:1;background:none;border:0;color:var(--mute);padding:8px 0;font:inherit;font-size:.78rem;position:relative}
+footer button.on{color:var(--pri);font-weight:700}footer svg{display:block;margin:0 auto 2px}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a5fe0" stroke-width="2.4" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg></div>
+<div class="t"><b>Swing Signals</b><span class="mute" id="upd">Loading…</span></div>
+<button class="ib" id="bell" data-t="al" aria-label="Alerts">🔔<span class="bd" id="bn" hidden></span></button>
+<button class="ib" data-t="ac" aria-label="Account">⚙</button>
+</div>
+<div class="seg"><button data-t="home" class="on">Home</button><button data-t="buy">BUY List</button><button data-t="pf">Portfolio</button></div>
+
+<section id="v-home"></section>
+<section id="v-buy" hidden></section>
+<section id="v-pf" hidden>
+<div class="c">
+<input id="q" placeholder="Search stock or company name" autocomplete="off">
+<div id="res"></div>
+<form id="f" hidden>
+<div class="r"><b id="sel"></b><button type="button" class="mb" id="chg">Change</button></div>
+<div class="g2"><label>Quantity<input id="qt" type="number" min="1" required></label><label>Buy price ₹<input id="pr" type="number" step="0.01" min="0" required></label>
+<label class="full">Buy date<input id="dt" type="date" required></label></div>
+<button class="add">Add to portfolio</button>
+</form></div>
+<div id="list"></div>
+</section>
+<section id="v-an" hidden></section>
+<section id="v-al" hidden></section>
+<section id="v-ac" hidden>
+<div class="c"><b>Portfolio backup</b><div class="mute">Copy this to keep or move your holdings.</div><textarea id="ex" readonly></textarea><button class="pill" id="cp">Copy</button></div>
+<div class="c"><b>Restore</b><textarea id="im" placeholder="Paste backup here"></textarea><button class="pill" id="ld">Restore</button> <span class="mute" id="msg"></span></div>
+<div class="c"><button class="pill" id="clr" style="color:var(--sell);border-color:var(--sell)">Clear portfolio</button></div>
+</section>
 <p class="mute">Signals are indications, not guarantees. Do your own research before buying.</p>
-<div class="bt"><div><button class="nv on" data-go="0"><span>🏠</span>Home</button><button class="nv" data-go="3"><span>📊</span>Analytics</button><button class="nv" data-go="4"><span>🔔</span>Alerts</button><button class="nv" data-go="5"><span>👤</span>Account</button></div></div>
+
+<footer>
+<button data-t="home" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg>Home</button>
+<button data-t="an"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Analytics</button>
+<button data-t="al"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 0 0 4 0"/></svg>Alerts</button>
+<button data-t="ac"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Account</button>
+</footer>
+
 <script>
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D={stocks:[]},P=[],SEL=null,BT=null,SAY=[];
+let D={stocks:[]},P=[],SEL=null,BT=null;
 try{P=JSON.parse(localStorage.getItem('pf')||'[]')}catch(e){}
 const save=()=>{try{localStorage.setItem('pf',JSON.stringify(P))}catch(e){}};
 const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const px=n=>'₹'+Number(n).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const sg=n=>(n>=0?'+':'−')+inr(Math.abs(n));
 const cl=n=>n>=0?'up':'dn';
-const av=t=>`<div class="av" style="background:hsl(${[...t].reduce((x,c)=>(x*31+c.charCodeAt(0))%360,0)} 55% 45%)">${esc(t.slice(0,2))}</div>`;
-const who=(y,n)=>`<div class="id">${av(y)}<div><b style="font-size:1.2rem">${esc(y)}</b><span class="mute">${esc(n||'')}</span></div></div>`;
+const av=t=>`<div class="av" style="background:hsl(${[...t].reduce((x,c)=>(x*31+c.charCodeAt(0))%360,0)} 45% 38%)">${esc(t.slice(0,2))}</div>`;
+const who=(y,n)=>`<div class="id">${av(y)}<div><b>${esc(y)}</b><span class="mute">${esc(n||'')}</span></div></div>`;
 const news=s=>(s.news||[]).map(n=>'<div class="n">• '+esc(n)+'</div>').join('');
-const RK={LOW:'कम',MEDIUM:'मध्यम',HIGH:'ज़्यादा'};
-const aiH=s=>{const a=s.ai;if(!a)return news(s);
-  SAY.push(s.symbol+'. न्यूज़ रिस्क '+(RK[a.risk]||a.risk)+'. '+a.hi);
-  return`<div class="ai"><div class="r"><b>🤖 News risk</b><span class="chip ${esc(a.risk)}">${esc(a.risk)}</span></div><div class="m">${esc(a.hi)}</div><button class="say" data-say="${SAY.length-1}">🔊 सुनें</button></div>`+news(s)};
-const fd=s=>new Date(s+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',weekday:'short'});
-function expected(){const n=new Date(Date.now()+19800000),d=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()));
-  if(n.getUTCHours()<17||[0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()-1);
-  while([0,6].includes(d.getUTCDay()))d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)}
-function head(){
-  if(!D.updated){$('#upd').textContent='🕒 No data yet';return}
-  const sc=D.scanned_at?' · scan '+new Date(D.scanned_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
-  $('#upd').textContent='🕒 Data as of: '+fd(D.updated)+sc;
-  $('#stale').innerHTML=D.updated<expected()?`<div class="c warn">⏳ Data ${fd(D.updated)} तक का है। नया scan Mon–Fri शाम 5 बजे के बाद अपने-आप आ जाएगा। <button class="out" id="rf">Refresh</button></div>`:''}
+const aiH=s=>s.ai?`<div class="ai"><b>AI explains</b><div>${esc(s.ai)}</div><button class="pill" data-say="${esc(s.symbol)}">🔊 Listen</button></div>`:'';
+const more=i=>`<button class="mb">More ⋯</button><div class="more" hidden>${i}</div>`;
+function say(t){try{speechSynthesis.cancel();if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
 
 function judge(h,s){
   const pnl=(s.close/h.price-1)*100,days=Math.floor((Date.now()-new Date(h.date))/864e5);
-  let stop=h.price*0.92;if(pnl>=10)stop=Math.max(stop,s.sma50);
+  let stop=h.price*0.92;
+  if(pnl>=10)stop=Math.max(stop,s.sma50);
   if(s.close<stop)return['SELL','Closed below stop-loss '+px(stop),stop,pnl,days];
   if(s.rsi_max10>=80&&s.rsi<=75)return['SELL','RSI fell from 80+ to '+s.rsi+': momentum fading, consider booking profit',stop,pnl,days];
   if(days>75&&pnl<=0)return['SELL','Held over 75 days with no profit: time stop',stop,pnl,days];
   if(pnl>0&&s.vol_ratio<0.7&&s.close>=s.high60*0.98)return['WATCH','Price near high but volume is low: weak rally, tighten the stop',stop,pnl,days];
-  return['HOLD','Trend intact. Stop-loss '+px(stop),stop,pnl,days]}
+  return['HOLD','Trend intact. Stop-loss '+px(stop),stop,pnl,days];
+}
 function calc(){let inv=0,cur=0,day=0;
   const hs=P.map((h,i)=>{const s=D.stocks.find(x=>x.symbol===h.symbol);if(!s)return{h,i};
     const[a,w,,pnl,days]=judge(h,s),iv=h.price*h.qty,cv=s.close*h.qty,d=(s.close-s.prev)*h.qty;
     inv+=iv;cur+=cv;day+=d;return{h,i,s,a,w,pnl,days,iv,cv,d}});
   return{hs,inv,cur,day}}
-const sumH=c=>c.inv?`<div class="c grid"><div><span class="mute">Current value</span><div class="big">${inr(c.cur)}</div></div>
-<div><span class="mute">Total P&amp;L</span><div class="big ${cl(c.cur-c.inv)}">${sg(c.cur-c.inv)}</div></div>
-<div><span class="mute">Invested</span><div><b>${inr(c.inv)}</b></div></div><div><span class="mute">Today</span><div class="${cl(c.day)}"><b>${sg(c.day)}</b></div></div></div>`:'';
-const more=(i,open)=>open?i:`<button class="mb">More ⋯</button><div hidden>${i}</div>`;
-const holdH=(o,open)=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="mb" data-i="${o.i}">Remove</button></div>`:
-`<div class="c ${o.a==='SELL'?'al':''}"><div class="r">${who(o.h.symbol,o.s.name)}<span class="tag ${o.a}">${o.a}</span></div>
-<div class="r m"><span class="big" style="font-size:1.6rem">${px(o.s.close)} <span class="mute">LTP</span></span><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div>
-${more(`<div class="grid"><div><span class="mute">Invested</span><br><b>${inr(o.iv)}</b></div><div><span class="mute">Current value</span><br><b>${inr(o.cv)}</b></div>
-<div><span class="mute">Today</span><br><b class="${cl(o.d)}">${sg(o.d)}</b></div><div><span class="mute">Held</span><br><b>${o.days} days</b></div></div>
-<div class="n">${o.h.qty} shares · Avg ${px(o.h.price)}</div><div class="m">⚠️ ${esc(o.w)}</div>${aiH(o.s)}<button class="mb" data-i="${o.i}">Remove</button>`,open)}</div>`;
+const sumH=c=>c.inv?`<div class="c"><div class="grid" style="margin:0"><div><span class="mute">Current value</span><div class="big">${inr(c.cur)}</div></div>
+<div><span class="mute">Total P&amp;L</span><div class="big ${cl(c.cur-c.inv)}">${sg(c.cur-c.inv)} <small>${((c.cur/c.inv-1)*100).toFixed(1)}%</small></div></div>
+<div><span class="mute">Invested</span><div>${inr(c.inv)}</div></div><div><span class="mute">Today</span><div class="${cl(c.day)}">${sg(c.day)}</div></div></div></div>`:'';
+const holdH=o=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="mb" data-i="${o.i}">Remove</button></div>`:
+`<div class="c ${o.a}"><div class="r">${who(o.h.symbol,o.s.name)}<span class="tag ${o.a}">${o.a}</span></div>
+<div class="r m"><span><b>${px(o.s.close)}</b> <span class="mute">LTP</span></span><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div>
+${more(`<div class="grid"><div><span class="mute">Invested</span><br>${inr(o.iv)}</div><div><span class="mute">Current value</span><br>${inr(o.cv)}</div>
+<div><span class="mute">Today</span><br><span class="${cl(o.d)}">${sg(o.d)}</span></div><div><span class="mute">Held</span><br>${o.days} days</div></div>
+<div class="n">${o.h.qty} shares · avg ${px(o.h.price)}</div><div>${esc(o.w)}</div>${aiH(o.s)}${news(o.s)}<button class="mb" data-i="${o.i}" style="color:var(--sell)">Remove</button>`)}</div>`;
 const buyH=s=>`<div class="c"><div class="r">${who(s.symbol,s.name)}<span class="tag BUY">BUY</span></div>
-<div class="r m"><b style="font-size:1.4rem">${px(s.close)}</b><span class="mute">Stop ${px(s.stop)}</span></div>
-<div class="n">Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div class="m">${esc(s.setup)}</div>${aiH(s)}</div>`;
-const rowH=(n,x)=>x?`<div class="n">${n}: ${x.trades} trades · win ${x.win_rate}% · avg win +${x.avg_win}% / loss ${x.avg_loss}% · ${x.expectancy}% per trade</div>`:'';
-const btH=()=>{if(!BT||!BT.all)return'';const a=BT.all;
-  return`<div class="c"><div class="r"><b>🎯 Strategy Performance</b><span class="pill">Last ${BT.years} Years</span></div>
-<div class="perf m"><div><div class="huge pri">${a.win_rate}%</div>Win Rate</div><div><div class="huge ${cl(a.expectancy)}">${a.expectancy>=0?'+':''}${a.expectancy}%</div>Per Trade</div></div>
-<div class="mute">${a.trades} Trades • Avg Hold ${a.avg_days} Days • After 0.3% Costs</div><button class="out" data-go="3">View Details →</button></div>`};
+<div class="r m"><b>${px(s.close)}</b><span class="mute">Stop ${px(s.stop)}</span></div>
+${more(`<div class="m">Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>${aiH(s)}${news(s)}`)}</div>`;
+
+function chart(){if(!BT||!BT.curve)return'';const all=BT.curve.concat(BT.nifty_curve),mx=Math.max(...all),mn=Math.min(...all);
+  const ln=(a,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${a.map((v,i)=>(i/(a.length-1)*300).toFixed(1)+','+(110-(v-mn)/(mx-mn||1)*105).toFixed(1)).join(' ')}"/>`;
+  return`<svg viewBox="0 0 300 112" width="100%" role="img" aria-label="Growth of 100 rupees">${ln(BT.nifty_curve,'#94a3b8')}${ln(BT.curve,'#1a5fe0')}</svg>
+<div class="mute"><span style="color:#1a5fe0">●</span> This strategy (₹100 → ₹${Math.round(BT.curve.at(-1))}) &nbsp; <span style="color:#94a3b8">●</span> Nifty (₹100 → ₹${Math.round(BT.nifty_curve.at(-1))})</div>`}
+const row=(n,x)=>x?`<div class="n">${n}: ${x.trades} trades · win ${x.win_rate}% · avg win +${x.avg_win}% / loss ${x.avg_loss}% · ${x.expectancy}% per trade</div>`:'';
+function perf(full){if(!BT||!BT.all)return'<div class="c">Strategy check not run yet. In GitHub: Actions, backtest, Run workflow.</div>';
+  const a=BT.all,p=BT.portfolio;
+  return`<div class="c"><b>Strategy performance</b> <span class="mute">(last ${BT.years} years)</span>
+<div class="grid"><div><div class="big">${a.win_rate}%</div><span class="mute">Win rate</span></div><div><div class="big ${cl(a.expectancy)}">${a.expectancy>=0?'+':''}${a.expectancy}%</div><span class="mute">Per trade</span></div></div>
+<div class="mute">${a.trades} trades · avg hold ${a.avg_days} days · after 0.3% costs</div>
+${p?`<div class="grid"><div><div class="big">${p.cagr}%</div><span class="mute">Portfolio / year (${p.slots} stocks)</span></div><div><div class="big">${p.nifty_cagr}%</div><span class="mute">Nifty / year</span></div>
+<div><div class="big dn">${p.max_dd}%</div><span class="mute">Worst fall (strategy)</span></div><div><div class="big dn">${p.nifty_dd}%</div><span class="mute">Worst fall (Nifty)</span></div></div>`:''}
+${full?chart()+row('Older half',BT.first_half)+row('Recent half',BT.second_half)+`<div class="n">Avg win +${a.avg_win}% vs avg loss ${a.avg_loss}%. Tested on today's Nifty 500, so real results can be lower. Past results do not guarantee future results.</div>`:''}</div>`}
+
 function render(){
-  SAY=[];head();
+  if(D.updated){let t='Data as of: '+D.updated;if(D.scanned)t+=' · scanned '+new Date(D.scanned).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});$('#upd').textContent=t}
   const c=calc(),b=D.stocks.filter(s=>s.buy),att=c.hs.filter(o=>o.s&&(o.a==='SELL'||o.a==='WATCH'));
-  $('#bd').hidden=!att.length;$('#bd').textContent=att.length;
+  $('#bn').hidden=!att.length;$('#bn').textContent=att.length;
   const nodata=D.stocks.length?'':'<div class="c">No market data yet. In GitHub open Actions, then daily-scan, then Run workflow.</div>';
-  $('#s0').innerHTML=nodata+`<div class="tiles"><div class="c tile" data-go="1"><span style="font-size:2rem">📈</span><div><div class="big">${b.length}</div><span class="mute">BUY signals</span></div></div><div class="c tile" data-go="2"><span style="font-size:2rem">🪙</span><div><div class="big">${P.length}</div><span class="mute">Holdings</span></div></div></div>`+btH()+
-    (att.length?'<div class="r"><h2>🔔 Needs your attention</h2><a class="pill" data-go="4">View All →</a></div>'+att.map(o=>holdH(o,true)).join(''):(P.length&&D.stocks.length?'<div class="c">No holdings need action today.</div>':''));
-  $('#s1').innerHTML=b.length?b.map(buyH).join(''):'<div class="c">No BUY setups today.</div>';
-  $('#list').innerHTML=sumH(c)+(c.hs.length?c.hs.map(o=>holdH(o,false)).join(''):'<div class="c">No stocks added yet.</div>');
-  $('#s3').innerHTML=BT&&BT.all?`<div class="c"><b>📊 Strategy details (past ${BT.years} years)</b>${rowH('All',BT.all)}${rowH('Older half',BT.first_half)}${rowH('Recent half',BT.second_half)}
-<div class="n">Avg win +${BT.all.avg_win}% vs avg loss ${BT.all.avg_loss}%. Nifty buy-and-hold: ${BT.nifty_cagr}% a year. Past results do not guarantee future results.</div></div>`:'<div class="c">No backtest data yet.</div>';
-  $('#s4').innerHTML=att.length?att.map(o=>holdH(o,true)).join(''):'<div class="c">No alerts right now.</div>';
-  $('#s5').innerHTML=`<div class="c"><b>Account</b><div class="n">Stocks scanned: ${D.stocks.length}<br>Data date: ${D.updated||'-'}<br>Portfolio is stored only on this phone.</div><button class="out" data-clr="1">Clear portfolio</button></div>`}
-function tab(n){[0,1,2,3,4,5].forEach(i=>$('#s'+i).hidden=i!==n);document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',+b.dataset.go===n));scrollTo(0,0)}
+  $('#v-home').innerHTML=nodata+`<div class="tiles"><div class="c tile" data-go="buy"><div class="big">${b.length}</div><span class="mute">BUY signals</span></div><div class="c tile" data-go="pf"><div class="big">${P.length}</div><span class="mute">Holdings</span></div></div>`+
+    perf(false)+(BT&&BT.curve?`<div class="c" style="margin-top:-4px">${chart()}<button class="pill" data-go="an">View details →</button></div>`:'')+
+    '<h2>Needs your attention</h2>'+(att.length?att.map(holdH).join(''):'<div class="c">'+(P.length?'No holdings need action today.':'Add stocks in Portfolio to track them.')+'</div>');
+  $('#v-buy').innerHTML=b.length?b.map(buyH).join(''):'<div class="c">No BUY setups today.</div>';
+  $('#list').innerHTML=sumH(c)+(c.hs.length?c.hs.map(holdH).join(''):'<div class="c">No stocks added yet.</div>');
+  $('#v-an').innerHTML=perf(true);
+  $('#v-al').innerHTML=att.length?att.map(holdH).join(''):'<div class="c">No alerts. Your holdings look fine today.</div>';
+  $('#ex').value=JSON.stringify(P);
+}
+function tab(n){['home','buy','pf','an','al','ac'].forEach(k=>$('#v-'+k).hidden=k!==n);
+  document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===n&&!b.classList.contains('ib')));scrollTo(0,0)}
 function pick(sym,name){SEL={symbol:sym,name};$('#sel').textContent=sym+(name&&name!==sym?' · '+name:'');
   $('#res').innerHTML='';$('#q').hidden=true;$('#f').hidden=false;$('#dt').value=new Date().toISOString().slice(0,10)}
-$('#q').oninput=e=>{const q=e.target.value.trim().toLowerCase();if(!q){$('#res').innerHTML='';return}
+$('#q').oninput=e=>{
+  const q=e.target.value.trim().toLowerCase();if(!q){$('#res').innerHTML='';return}
   const m=D.stocks.filter(s=>s.symbol.toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)).slice(0,8);
   $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).join('')+
     (q.length>1?`<button class="opt" data-s="${esc(q.toUpperCase())}" data-n=""><span class="mute">Add “${esc(q.toUpperCase())}” manually</span></button>`:'')};
 $('#res').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.s,b.dataset.n)};
 $('#chg').onclick=()=>{SEL=null;$('#f').hidden=true;$('#q').hidden=false;$('#q').value='';$('#q').focus()};
-$('#f').onsubmit=e=>{e.preventDefault();P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});save();e.target.reset();$('#chg').onclick();render()};
-function say(i){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(SAY[i]);u.lang='hi-IN';u.rate=.95;speechSynthesis.speak(u)}
-document.body.onclick=e=>{const t=e.target.closest('button,[data-go]');if(!t)return;
-  if(t.id==='rf'){load();return}
-  if(t.dataset.say!==undefined){say(+t.dataset.say);return}
-  if(t.dataset.clr){if(confirm('Delete all holdings from this phone?')){P=[];save();render()}return}
-  if(t.dataset.i!==undefined){P.splice(t.dataset.i,1);save();render();return}
-  if(t.classList.contains('mb')){const m=t.nextElementSibling;if(m){m.hidden=!m.hidden;t.textContent=m.hidden?'More ⋯':'Less'}return}
-  if(t.dataset.go!==undefined)tab(+t.dataset.go)};
-function load(){fetch('signals.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const ch=d.scanned_at!==D.scanned_at||!D.stocks.length;D=d;ch?render():head()}).catch(()=>{if(!D.stocks.length)render()})}
-fetch('backtest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(d=>{BT=d;render()}).catch(()=>{});
-load();setInterval(load,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
-</script></body></html>
+$('#f').onsubmit=e=>{e.preventDefault();
+  P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
+  save();e.target.reset();$('#chg').onclick();render()};
+$('#cp').onclick=()=>{try{navigator.clipboard.writeText($('#ex').value);$('#cp').textContent='Copied'}catch(e){$('#ex').select()}};
+$('#ld').onclick=()=>{try{const a=JSON.parse($('#im').value);if(!Array.isArray(a))throw 0;P=a.filter(h=>h&&h.symbol&&h.qty&&h.price&&h.date);save();render();$('#msg').textContent='Restored '+P.length+' holdings'}catch(e){$('#msg').textContent='That backup is not valid'}};
+$('#clr').onclick=()=>{if(confirm('Remove all holdings?')){P=[];save();render()}};
+document.body.onclick=e=>{const t=e.target.closest('button,[data-go]')||e.target;
+  if(t.dataset.t)return tab(t.dataset.t);
+  if(t.dataset.go)return tab(t.dataset.go);
+  if(t.dataset.say){const s=D.stocks.find(x=>x.symbol===t.dataset.say);return say(s&&s.ai)}
+  if(t.dataset.i!==undefined&&t.classList.contains('mb')){P.splice(t.dataset.i,1);save();render();return}
+  if(t.classList.contains('mb')&&t.nextElementSibling){const m=t.nextElementSibling;m.hidden=!m.hidden;t.textContent=m.hidden?'More ⋯':'Less'}};
+fetch('backtest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{BT=d;render()}).catch(()=>{});
+fetch('signals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet'});
+</script>
+</body>
+</html>
