@@ -7,6 +7,7 @@
 <style>
 :root{--bg:#f2f5fb;--card:#fff;--ink:#111a2e;--mute:#64708a;--line:#e3e8f1;--pri:#1a5fe0;--buy:#12894a;--sell:#d92d20;--hold:#a16207;--sh:0 1px 3px rgba(20,40,90,.08),0 4px 14px rgba(20,40,90,.05)}
 @media(prefers-color-scheme:dark){:root{--bg:#0b1220;--card:#131c2e;--ink:#e8edf7;--mute:#93a0b8;--line:#223049;--pri:#5b92ff;--buy:#4cc38a;--sell:#ff7a70;--hold:#e5be5a;--sh:none}}
+[hidden]{display:none!important}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding:12px 12px 90px;max-width:640px;margin-inline:auto}
 h2{font-size:1rem;margin:16px 0 8px}
@@ -45,6 +46,12 @@ footer button{flex:1;background:none;border:0;color:var(--mute);padding:8px 0;fo
 footer button.on{color:var(--pri);font-weight:700}footer svg{display:block;margin:0 auto 2px}
 :focus-visible{outline:2px solid var(--pri);outline-offset:2px}
 </style>
+<script>
+function showErr(m){var d=document.createElement('div');d.style.cssText='background:#d92d20;color:#fff;padding:8px 10px;margin:8px 0;border-radius:8px;font-size:13px;word-break:break-word';d.textContent='App error: '+m;(document.body?Promise.resolve():new Promise(function(r){document.addEventListener('DOMContentLoaded',r)})).then(function(){document.body.prepend(d)})}
+window.onerror=function(m,s,l){showErr(m+' (line '+l+')')};
+setTimeout(function(){if(!window.__ok)showErr('The app script did not start. index.html is probably incomplete or has a typo. Upload the file again.')},2500);
+window.addEventListener('unhandledrejection',function(e){showErr(String(e.reason&&e.reason.message||e.reason))});
+</script>
 </head>
 <body>
 <div class="top">
@@ -90,6 +97,7 @@ footer button.on{color:var(--pri);font-weight:700}footer svg{display:block;margi
 </footer>
 
 <script>
+window.__ok=1;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D={stocks:[]},P=[],SEL=null,BT=null;
@@ -199,4 +207,25 @@ function pick(sym,name){SEL={symbol:sym,name};$('#sel').textContent=sym+(name&&n
 $('#q').oninput=e=>{
   const q=e.target.value.trim().toLowerCase();if(!q){$('#res').innerHTML='';return}
   const m=D.stocks.filter(s=>s.symbol.toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)).slice(0,8);
-  $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).j
+  $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).join('')+
+    (q.length>1?`<button class="opt" data-s="${esc(q.toUpperCase())}" data-n=""><span class="mute">Add “${esc(q.toUpperCase())}” manually</span></button>`:'')};
+$('#res').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.s,b.dataset.n)};
+$('#chg').onclick=()=>{SEL=null;$('#f').hidden=true;$('#q').hidden=false;$('#q').value='';$('#q').focus()};
+$('#f').onsubmit=e=>{e.preventDefault();
+  P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
+  save();e.target.reset();$('#chg').onclick();render()};
+$('#cp').onclick=()=>{try{navigator.clipboard.writeText($('#ex').value);$('#cp').textContent='Copied'}catch(e){$('#ex').select()}};
+$('#ld').onclick=()=>{try{const a=JSON.parse($('#im').value);if(!Array.isArray(a))throw 0;P=a.filter(h=>h&&h.symbol&&h.qty&&h.price&&h.date);save();render();$('#msg').textContent='Restored '+P.length+' holdings'}catch(e){$('#msg').textContent='That backup is not valid'}};
+$('#clr').onclick=()=>{if(confirm('Remove all holdings?')){P=[];save();render()}};
+document.body.onclick=e=>{const t=e.target.closest('button,[data-go]')||e.target;
+  if(t.dataset.t)return tab(t.dataset.t);
+  if(t.dataset.go)return tab(t.dataset.go);
+  if(t.dataset.ai)return askAI(t.dataset.ai);
+  if(t.dataset.say){return say(AIC[t.dataset.say])}
+  if(t.dataset.i!==undefined&&t.classList.contains('mb')){P.splice(t.dataset.i,1);save();render();return}
+  if(t.classList.contains('mb')&&t.nextElementSibling){const m=t.nextElementSibling;m.hidden=!m.hidden;t.textContent=m.hidden?'More ⋯':'Less'}};
+fetch('backtest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{BT=d;render()}).catch(()=>{});
+fetch('signals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet'});
+</script>
+</body>
+</html>
