@@ -16,9 +16,6 @@ jobs:
           python-version: "3.11"
       - run: pip install yfinance pandas
       - run: python scanner.py
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       - run: |
           git config user.name "scanner"
           git config user.email "scanner@users.noreply.github.com"
