@@ -36,6 +36,8 @@ textarea{min-height:80px;margin:8px 0;font-size:.8rem}
 button.add{padding:13px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:700;width:100%}
 .pill{border:1px solid var(--pri);color:var(--pri);background:none;border-radius:20px;padding:7px 16px;font:inherit;font-size:.9rem;margin-top:8px}
 .mb{background:none;border:0;color:var(--pri);font:inherit;font-size:.88rem;padding:8px 0 0;display:block}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;text-align:center}.lv div{background:var(--bg);border-radius:8px;padding:6px 2px;font-size:.78rem;color:var(--mute)}.lv b{display:block;font-size:.95rem;color:var(--ink)}
+.dec{font-size:.92rem;margin-top:4px}
 .ai{background:var(--bg);border-radius:10px;padding:10px;margin-top:8px;font-size:.92rem}
 .opt{display:block;width:100%;text-align:left;padding:10px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit}
 footer{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:auto;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
@@ -70,6 +72,10 @@ footer button.on{color:var(--pri);font-weight:700}footer svg{display:block;margi
 <section id="v-an" hidden></section>
 <section id="v-al" hidden></section>
 <section id="v-ac" hidden>
+<div class="c"><b>AI (Gemini) key</b><div class="mute">Saved only in this phone's browser, never in GitHub. Use a key with a small daily limit.</div>
+<input id="gk" type="password" placeholder="Paste Gemini API key" autocomplete="off" style="margin-top:8px">
+<input id="gm" placeholder="Model (blank = gemini-2.5-flash)" autocomplete="off" style="margin-top:8px">
+<button class="pill" id="gs">Save</button> <span class="mute" id="gmsg"></span></div>
 <div class="c"><b>Portfolio backup</b><div class="mute">Copy this to keep or move your holdings.</div><textarea id="ex" readonly></textarea><button class="pill" id="cp">Copy</button></div>
 <div class="c"><b>Restore</b><textarea id="im" placeholder="Paste backup here"></textarea><button class="pill" id="ld">Restore</button> <span class="mute" id="msg"></span></div>
 <div class="c"><button class="pill" id="clr" style="color:var(--sell);border-color:var(--sell)">Clear portfolio</button></div>
@@ -96,24 +102,30 @@ const cl=n=>n>=0?'up':'dn';
 const av=t=>`<div class="av" style="background:hsl(${[...t].reduce((x,c)=>(x*31+c.charCodeAt(0))%360,0)} 45% 38%)">${esc(t.slice(0,2))}</div>`;
 const who=(y,n)=>`<div class="id">${av(y)}<div><b>${esc(y)}</b><span class="mute">${esc(n||'')}</span></div></div>`;
 const news=s=>(s.news||[]).map(n=>'<div class="n">• '+esc(n)+'</div>').join('');
-const aiH=s=>s.ai?`<div class="ai"><b>AI explains</b><div>${esc(s.ai)}</div><button class="pill" data-say="${esc(s.symbol)}">🔊 Listen</button></div>`:'';
+const AIC={};
+const box=y=>`<div class="ai" data-box="${esc(y)}">${boxIn(y)}</div>`;
+const boxIn=y=>AIC[y]?`<b>AI explains</b><div>${esc(AIC[y])}</div><button class="pill" data-say="${esc(y)}">🔊 Listen</button>`:`<button class="pill" data-ai="${esc(y)}" style="margin:0">✨ Explain with AI</button>`;
 const more=i=>`<button class="mb">More ⋯</button><div class="more" hidden>${i}</div>`;
 function say(t){try{speechSynthesis.cancel();if(!t)return;const u=new SpeechSynthesisUtterance(t);u.lang='hi-IN';speechSynthesis.speak(u)}catch(e){}}
 
 function judge(h,s){
   const pnl=(s.close/h.price-1)*100,days=Math.floor((Date.now()-new Date(h.date))/864e5);
-  let stop=h.price*0.92;
+  let stop=h.price*0.92;const target=h.price*1.16;
   if(pnl>=10)stop=Math.max(stop,s.sma50);
-  if(s.close<stop)return['SELL','Closed below stop-loss '+px(stop),stop,pnl,days];
-  if(s.rsi_max10>=80&&s.rsi<=75)return['SELL','RSI fell from 80+ to '+s.rsi+': momentum fading, consider booking profit',stop,pnl,days];
-  if(days>75&&pnl<=0)return['SELL','Held over 75 days with no profit: time stop',stop,pnl,days];
-  if(pnl>0&&s.vol_ratio<0.7&&s.close>=s.high60*0.98)return['WATCH','Price near high but volume is low: weak rally, tighten the stop',stop,pnl,days];
-  return['HOLD','Trend intact. Stop-loss '+px(stop),stop,pnl,days];
+  let a,w,dec;
+  if(s.close<stop){a='SELL';w='Closed below stop-loss '+px(stop);dec='SELL now, around '+px(s.close)+' (next market open)'}
+  else if(s.rsi_max10>=80&&s.rsi<=75){a='SELL';w='RSI fell from 80+ to '+s.rsi+': momentum fading';dec='SELL / book profit around '+px(s.close)}
+  else if(days>75&&pnl<=0){a='SELL';w='Held over 75 days with no profit: time stop';dec='SELL around '+px(s.close)+', the trade has gone nowhere'}
+  else if(pnl>0&&s.vol_ratio<0.7&&s.close>=s.high60*0.98){a='WATCH';stop=Math.max(stop,s.close-1.5*s.atr);w='Price near high but volume is low: weak rally';dec='HOLD, but raise the stop to '+px(stop)}
+  else if(s.close>=target){a='HOLD';w='Target reached';dec='HOLD and let profit run. Sell if it closes below '+px(stop)}
+  else{a='HOLD';w='Trend intact';dec='HOLD. Sell if it closes below '+px(stop)+'. Book profit near '+px(target)}
+  return{a,w,stop,target,pnl,days,dec};
 }
+const plan=s=>{const lim=s.close*1.02,t=s.close+2*(s.close-s.stop);return{lim,t,dec:`BUY near ${px(s.close)} (do not chase above ${px(lim)}). Stop-loss ${px(s.stop)}. First target ${px(t)}.`}};
 function calc(){let inv=0,cur=0,day=0;
   const hs=P.map((h,i)=>{const s=D.stocks.find(x=>x.symbol===h.symbol);if(!s)return{h,i};
-    const[a,w,,pnl,days]=judge(h,s),iv=h.price*h.qty,cv=s.close*h.qty,d=(s.close-s.prev)*h.qty;
-    inv+=iv;cur+=cv;day+=d;return{h,i,s,a,w,pnl,days,iv,cv,d}});
+    const j=judge(h,s),iv=h.price*h.qty,cv=s.close*h.qty,d=(s.close-s.prev)*h.qty;
+    inv+=iv;cur+=cv;day+=d;return{h,i,s,...j,iv,cv,d}});
   return{hs,inv,cur,day}}
 const sumH=c=>c.inv?`<div class="c"><div class="grid" style="margin:0"><div><span class="mute">Current value</span><div class="big">${inr(c.cur)}</div></div>
 <div><span class="mute">Total P&amp;L</span><div class="big ${cl(c.cur-c.inv)}">${sg(c.cur-c.inv)} <small>${((c.cur/c.inv-1)*100).toFixed(1)}%</small></div></div>
@@ -121,12 +133,15 @@ const sumH=c=>c.inv?`<div class="c"><div class="grid" style="margin:0"><div><spa
 const holdH=o=>!o.s?`<div class="c"><b>${esc(o.h.symbol)}</b> has no data yet (not in the scan). <button class="mb" data-i="${o.i}">Remove</button></div>`:
 `<div class="c ${o.a}"><div class="r">${who(o.h.symbol,o.s.name)}<span class="tag ${o.a}">${o.a}</span></div>
 <div class="r m"><span><b>${px(o.s.close)}</b> <span class="mute">LTP</span></span><b class="${cl(o.cv-o.iv)}">${sg(o.cv-o.iv)} (${o.pnl.toFixed(1)}%)</b></div>
+<div class="lv"><div>Avg buy<b>${px(o.h.price)}</b></div><div>Sell below<b class="dn">${px(o.stop)}</b></div><div>Target<b class="up">${px(o.target)}</b></div></div>
+<div class="dec"><b>${esc(o.dec)}</b></div>
 ${more(`<div class="grid"><div><span class="mute">Invested</span><br>${inr(o.iv)}</div><div><span class="mute">Current value</span><br>${inr(o.cv)}</div>
 <div><span class="mute">Today</span><br><span class="${cl(o.d)}">${sg(o.d)}</span></div><div><span class="mute">Held</span><br>${o.days} days</div></div>
-<div class="n">${o.h.qty} shares · avg ${px(o.h.price)}</div><div>${esc(o.w)}</div>${aiH(o.s)}${news(o.s)}<button class="mb" data-i="${o.i}" style="color:var(--sell)">Remove</button>`)}</div>`;
-const buyH=s=>`<div class="c"><div class="r">${who(s.symbol,s.name)}<span class="tag BUY">BUY</span></div>
-<div class="r m"><b>${px(s.close)}</b><span class="mute">Stop ${px(s.stop)}</span></div>
-${more(`<div class="m">Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>${aiH(s)}${news(s)}`)}</div>`;
+<div class="n">${o.h.qty} shares · Why: ${esc(o.w)}</div>${box(o.h.symbol)}${news(o.s)}<button class="mb" data-i="${o.i}" style="color:var(--sell)">Remove</button>`)}</div>`;
+const buyH=s=>{const p=plan(s);return`<div class="c"><div class="r">${who(s.symbol,s.name)}<span class="tag BUY">BUY</span></div>
+<div class="lv"><div>Buy near<b>${px(s.close)}</b></div><div>Stop-loss<b class="dn">${px(s.stop)}</b></div><div>Target<b class="up">${px(p.t)}</b></div></div>
+<div class="dec">Do not chase above ${px(p.lim)}.</div>
+${more(`<div class="m">Mkt cap ${inr(s.mcap_cr||0)} Cr · RSI ${s.rsi} · Vol ${s.vol_ratio}x</div><div>${esc(s.setup)}</div>${box(s.symbol)}${news(s)}`)}</div>`};
 
 function chart(){if(!BT||!BT.curve)return'';const all=BT.curve.concat(BT.nifty_curve),mx=Math.max(...all),mn=Math.min(...all);
   const ln=(a,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${a.map((v,i)=>(i/(a.length-1)*300).toFixed(1)+','+(110-(v-mn)/(mx-mn||1)*105).toFixed(1)).join(' ')}"/>`;
@@ -156,6 +171,27 @@ function render(){
   $('#v-al').innerHTML=att.length?att.map(holdH).join(''):'<div class="c">No alerts. Your holdings look fine today.</div>';
   $('#ex').value=JSON.stringify(P);
 }
+async function askAI(y){
+  const key=localStorage.getItem('gk');
+  if(!key){tab('ac');$('#gmsg').textContent='Add your Gemini key first';return}
+  const s=D.stocks.find(x=>x.symbol===y);if(!s)return;
+  const o=calc().hs.find(z=>z.h&&z.h.symbol===y&&z.s);
+  let ctx=`Stock: ${s.name} (${y}). Price ${px(s.close)}, RSI ${s.rsi}, 50-DMA ${px(s.sma50)}, 200-DMA ${px(s.sma200)}, volume ${s.vol_ratio}x of average.`;
+  if(o)ctx+=` The investor holds ${o.h.qty} shares bought at average ${px(o.h.price)} (P&L ${o.pnl.toFixed(1)}%). Rule-based decision: ${o.dec}.`;
+  else if(s.buy)ctx+=` BUY setup: ${s.setup}. Plan: ${plan(s).dec}`;
+  const heads=(s.news||[]).length?s.news.map(n=>'- '+n).join('\n'):'(no headlines found)';
+  const prompt='आप एक सावधान स्टॉक-विश्लेषक हैं। निवेशक इसे 1 से 2.5 महीने के लिए रखता है। सरल हिंदी में 4 छोटे वाक्य लिखिए: (1) नीचे दिए नियम-आधारित फैसले को कीमतों के साथ आसान शब्दों में बताइए, (2) खबरों की हेडलाइन क्या बताती हैं, (3) इसमें क्या खतरा हो सकता है, (4) किस बात पर नज़र रखें। सिर्फ नीचे दी जानकारी से बोलिए, अपनी तरफ से कोई तथ्य, आंकड़ा या भाव मत जोड़िए। हेडलाइन न हों या साफ़ न हों तो साफ़ कहिए कि खबर की जानकारी अधूरी है। यह निवेश सलाह नहीं है।\n\n'+ctx+'\n\nहेडलाइन:\n'+heads;
+  document.querySelectorAll('[data-box]').forEach(el=>{if(el.dataset.box===y)el.innerHTML='<span class="mute">Thinking…</span>'});
+  try{
+    const m=localStorage.getItem('gm')||'gemini-2.5-flash';
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})});
+    const d=await r.json();if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);
+    AIC[y]=d.candidates[0].content.parts[0].text.trim();
+  }catch(e){AIC[y]='';document.querySelectorAll('[data-box]').forEach(el=>{if(el.dataset.box===y)el.innerHTML='<span class="dn">AI failed: '+esc(e.message)+'</span> <button class="pill" data-ai="'+esc(y)+'">Retry</button>'});return}
+  document.querySelectorAll('[data-box]').forEach(el=>{if(el.dataset.box===y)el.innerHTML=boxIn(y)});
+}
+$('#gk').value=localStorage.getItem('gk')||'';$('#gm').value=localStorage.getItem('gm')||'';
+$('#gs').onclick=()=>{try{localStorage.setItem('gk',$('#gk').value.trim());localStorage.setItem('gm',$('#gm').value.trim());$('#gmsg').textContent='Saved'}catch(e){$('#gmsg').textContent='Could not save'}};
 function tab(n){['home','buy','pf','an','al','ac'].forEach(k=>$('#v-'+k).hidden=k!==n);
   document.querySelectorAll('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===n&&!b.classList.contains('ib')));scrollTo(0,0)}
 function pick(sym,name){SEL={symbol:sym,name};$('#sel').textContent=sym+(name&&name!==sym?' · '+name:'');
@@ -163,24 +199,4 @@ function pick(sym,name){SEL={symbol:sym,name};$('#sel').textContent=sym+(name&&n
 $('#q').oninput=e=>{
   const q=e.target.value.trim().toLowerCase();if(!q){$('#res').innerHTML='';return}
   const m=D.stocks.filter(s=>s.symbol.toLowerCase().includes(q)||(s.name||'').toLowerCase().includes(q)).slice(0,8);
-  $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).join('')+
-    (q.length>1?`<button class="opt" data-s="${esc(q.toUpperCase())}" data-n=""><span class="mute">Add “${esc(q.toUpperCase())}” manually</span></button>`:'')};
-$('#res').onclick=e=>{const b=e.target.closest('.opt');if(b)pick(b.dataset.s,b.dataset.n)};
-$('#chg').onclick=()=>{SEL=null;$('#f').hidden=true;$('#q').hidden=false;$('#q').value='';$('#q').focus()};
-$('#f').onsubmit=e=>{e.preventDefault();
-  P.push({symbol:SEL.symbol,qty:+$('#qt').value,date:$('#dt').value,price:+$('#pr').value});
-  save();e.target.reset();$('#chg').onclick();render()};
-$('#cp').onclick=()=>{try{navigator.clipboard.writeText($('#ex').value);$('#cp').textContent='Copied'}catch(e){$('#ex').select()}};
-$('#ld').onclick=()=>{try{const a=JSON.parse($('#im').value);if(!Array.isArray(a))throw 0;P=a.filter(h=>h&&h.symbol&&h.qty&&h.price&&h.date);save();render();$('#msg').textContent='Restored '+P.length+' holdings'}catch(e){$('#msg').textContent='That backup is not valid'}};
-$('#clr').onclick=()=>{if(confirm('Remove all holdings?')){P=[];save();render()}};
-document.body.onclick=e=>{const t=e.target.closest('button,[data-go]')||e.target;
-  if(t.dataset.t)return tab(t.dataset.t);
-  if(t.dataset.go)return tab(t.dataset.go);
-  if(t.dataset.say){const s=D.stocks.find(x=>x.symbol===t.dataset.say);return say(s&&s.ai)}
-  if(t.dataset.i!==undefined&&t.classList.contains('mb')){P.splice(t.dataset.i,1);save();render();return}
-  if(t.classList.contains('mb')&&t.nextElementSibling){const m=t.nextElementSibling;m.hidden=!m.hidden;t.textContent=m.hidden?'More ⋯':'Less'}};
-fetch('backtest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{BT=d;render()}).catch(()=>{});
-fetch('signals.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=d;render()}).catch(()=>{render();$('#upd').textContent='No data yet'});
-</script>
-</body>
-</html>
+  $('#res').innerHTML=m.map(s=>`<button class="opt" data-s="${esc(s.symbol)}" data-n="${esc(s.name||'')}"><b>${esc(s.symbol)}</b> <span class="mute">${esc(s.name||'')}</span></button>`).j
