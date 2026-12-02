@@ -1,10 +1,10 @@
-import io, os, time, json, datetime, urllib.request, urllib.parse
+import io, json, datetime, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 import pandas as pd, yfinance as yf
 
 MIN_PRICE = 30        # ignore BUY signals below this price (Rs)
 MIN_MCAP_CR = 5000    # ignore BUY signals below this market cap (Rs crore)
-MAX_AI = 25           # max AI explanations per run (free-tier friendly)
 
 
 def nifty500():
@@ -56,32 +56,7 @@ def news(sym):
         return []
 
 
-def ai(x):
-    """Hindi explanation of the news risk, from headlines only. Needs GEMINI_API_KEY."""
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key or not x["news"]:
-        return None
-    model = os.environ.get("GEMINI_MODEL") or "gemini-2.5-flash"
-    heads = "\n".join("- " + h for h in x["news"])
-    prompt = (
-        f"आप एक सावधान स्टॉक-विश्लेषक हैं। नीचे NSE स्टॉक {x.get('name', x['symbol'])} ({x['symbol']}) "
-        "की ताज़ा खबरों की सिर्फ हेडलाइन हैं। निवेशक इसे 1 से 2.5 महीने के लिए रखता है। "
-        "सरल हिंदी में 3 छोटे वाक्य लिखिए: (1) खबरें क्या बताती हैं, (2) इसमें क्या खतरा हो सकता है, "
-        "(3) निवेशक को किस बात पर नज़र रखनी चाहिए। सिर्फ हेडलाइन से जो पता चलता है वही लिखिए। "
-        "अपनी तरफ से कोई तथ्य, आंकड़ा या भाव मत जोड़िए। अगर हेडलाइन साफ़ नहीं हैं तो साफ़ कहिए कि जानकारी अधूरी है। "
-        "खरीदने या बेचने की सलाह मत दीजिए।\n\nहेडलाइन:\n" + heads)
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-    try:
-        req = urllib.request.Request(url, json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode(),
-                                     {"Content-Type": "application/json"})
-        d = json.loads(urllib.request.urlopen(req, timeout=60).read())
-        return d["candidates"][0]["content"]["parts"][0]["text"].strip()
-    except Exception as e:
-        print("AI failed", x["symbol"], e)
-        return None
-
-
-def analyse(sym, df, want_news):
+def analyse(sym, df):
     df = df.dropna()
     if len(df) < 210:
         return None
@@ -107,7 +82,7 @@ def analyse(sym, df, want_news):
     x["buy"] = setup is not None and x["close"] >= MIN_PRICE
     x["setup"] = setup
     x["stop"] = round(max(x["close"] - 2 * x["atr"], x["close"] * 0.92), 2)
-    x["news"] = news(sym) if (want_news or x["buy"]) else []
+    x["news"] = []
     return x
 
 
@@ -120,7 +95,7 @@ def main():
     out = []
     for s in syms:
         try:
-            res = analyse(s, data[s + ".NS"], s in mine)
+            res = analyse(s, data[s + ".NS"])
             if res:
                 res["name"] = names.get(s, s)
                 if res["buy"]:
@@ -130,17 +105,14 @@ def main():
                 out.append(res)
         except Exception as e:
             print("skip", s, e)
-    n_ai = 0
-    for x in out:
-        if n_ai < MAX_AI and x["news"] and (x["buy"] or x["symbol"] in mine):
-            x["ai"] = ai(x)
-            n_ai += 1
-            time.sleep(5)
+    with ThreadPoolExecutor(8) as ex:   # headlines for every stock, so any holding has news
+        for x, n in zip(out, ex.map(lambda z: news(z["symbol"]), out)):
+            x["news"] = n
     last = data.index.max()
     json.dump({"updated": str(last.date()),
                "scanned": datetime.datetime.utcnow().isoformat() + "Z",
                "stocks": out}, open("signals.json", "w"), ensure_ascii=False, indent=1)
-    print(len(out), "stocks,", sum(s["buy"] for s in out), "buy signals,", n_ai, "AI notes")
+    print(len(out), "stocks,", sum(s["buy"] for s in out), "buy signals")
 
 
 if __name__ == "__main__":
