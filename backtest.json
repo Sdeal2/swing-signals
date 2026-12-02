@@ -1,9 +1,9 @@
 {
- "updated": "2026-12-01",
+ "updated": "2026-12-02",
  "years": 10,
  "all": {
-  "trades": 8120,
-  "win_rate": 37.4,
+  "trades": 8117,
+  "win_rate": 37.5,
   "avg_win": 23.2,
   "avg_loss": -8.9,
   "expectancy": 3.14,
@@ -11,31 +11,31 @@
   "avg_days": 44
  },
  "first_half": {
-  "trades": 4060,
+  "trades": 4058,
   "win_rate": 36.5,
   "avg_win": 23.1,
   "avg_loss": -9.0,
-  "expectancy": 2.68,
+  "expectancy": 2.69,
   "profit_factor": 1.47,
   "avg_days": 42
  },
  "second_half": {
-  "trades": 4060,
+  "trades": 4059,
   "win_rate": 38.4,
   "avg_win": 23.4,
   "avg_loss": -8.8,
-  "expectancy": 3.59,
-  "profit_factor": 1.67,
+  "expectancy": 3.58,
+  "profit_factor": 1.66,
   "avg_days": 45
  },
- "nifty_cagr": 12.2,
+ "nifty_cagr": 12.3,
  "portfolio": {
   "slots": 12,
   "cagr": 16.1,
   "max_dd": -43.2,
-  "nifty_cagr": 12.2,
+  "nifty_cagr": 12.3,
   "nifty_dd": -38.4,
-  "final": 4.45
+  "final": 4.47
  },
  "curve": [
   100.0,
