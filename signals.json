@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-08",
- "scanned": "2026-12-08T22:36:21.001381Z",
+ "scanned": "2026-12-09T00:55:38.780442Z",
  "stocks": [
   {
    "symbol": "360ONE",
@@ -112,8 +112,8 @@
    "stop": 2982.68,
    "news": [
     "AIAENG Forecast — Price Target — Prediction for 2027 - TradingView",
-    "AIA Engineering Ltd Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
-    "Why You Might Be Interested In AIA Engineering Limited (NSE:AIAENG) For Its Upcoming Dividend - Simply Wall St"
+    "Why You Might Be Interested In AIA Engineering Limited (NSE:AIAENG) For Its Upcoming Dividend - Simply Wall St",
+    "AIA Engineering (NSE:AIAENG) Disputes Allegations in Ex Parte Injunction Case - Kalkine India"
    ],
    "name": "AIA Engineering Ltd."
   },
@@ -366,7 +366,7 @@
    "news": [
     "Weekly Recap: NSE:ADANIENT share fall and ₹2 lakh crore plan - TradingView",
     "Adani Enterprises (NSEI:ADANIENT) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Adani Group shares under pressure; Adani Ent, Green, Energy slip up to 10% - Business Standard"
+    "Adani Group stocks decline: Adani Enterprises down nearly 10%, Adani Ports slips over 6%; key developments - Upstox"
    ],
    "name": "Adani Enterprises Ltd."
   },
@@ -435,7 +435,7 @@
    "news": [
     "Why Adani Power shares fell 9% in intraday today; buy or avoid? Stock up 33% in 1 year; know reason behind jump & slump - Livemint",
     "Adani Power Block Deal Sees 73.4 Crore Shares Worth ₹13,650 Crore Change Hands as Global Fund Likely Exits - Kotak Neo",
-    "Adani Power plunges 9% amid block deals; clocks ₹17,600 crore turnover - Business Standard"
+    "Adani Power shares crash around 9%, likely ₹13,650 crore block deal in focus; stock up 24% YTD - Upstox"
    ],
    "name": "Adani Power Ltd."
   },
@@ -663,9 +663,9 @@
    "setup": null,
    "stop": 1535.1,
    "news": [
-    "Affle 3i Q2 Results 2026 - Find Affle 3i Q2 Earnings Result | AFFLE Q2 results - Livemint",
+    "AFFLE Forecast — Price Target — Prediction for 2027 - TradingView",
     "AFFLE Share Price Today - Affle 3i Stock Analysis - Equitypandit",
-    "AFFLE Forecast — Price Target — Prediction for 2027 - TradingView"
+    "AFFLE 3I Standalone March 2026 Net Sales at Rs 219.44 crore, up 17.01% Y-o-Y - Moneycontrol.com"
    ],
    "name": "Affle 3i Ltd."
   },
@@ -939,8 +939,8 @@
    "setup": null,
    "stop": 14190.08,
    "news": [
+    "APARINDS Forecast — Price Target — Prediction for 2027 - TradingView",
     "APAR Industries (NSEI:APARINDS) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "APAR Industries (NSE:APARINDS): Why Did It Publish a Special Window Notice for Physical Share Transfers? - Kalkine India",
     "Investors Shouldn't Be Too Comfortable With APAR Industries' (NSE:APARINDS) Earnings - Simply Wall St"
    ],
    "name": "Apar Industries Ltd."
@@ -1123,8 +1123,8 @@
    "setup": null,
    "stop": 1167.38,
    "news": [
-    "Astral (NSEI:ASTRAL) Stock Forecast & Analyst Predictions - Simply Wall St",
     "ASTRAL SHARE PRICE - ICICI Direct",
+    "Astral (NSEI:ASTRAL) Stock Forecast & Analyst Predictions - Simply Wall St",
     "Astral share price tumbles over 12% post Q2 earnings - Business Standard"
    ],
    "name": "Astral Ltd."
@@ -1171,7 +1171,7 @@
    "news": [
     "Atul Ltd buys back 2,000 shares on Dec 8; cumulative 1.26 lakh - scanx.trade",
     "ATUL Share Price Today - Atul on NSE/BSE - scanx.trade",
-    "ATUL Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Atul Auto jumps 9% in trade; what's driving this Vijay Kedia-backed stock? - Business Standard"
    ],
    "name": "Atul Ltd."
   },
@@ -1306,11 +1306,7 @@
    "buy": false,
    "setup": null,
    "stop": 2396.14,
-   "news": [
-    "AZADIND Stock Price and Chart — NSE:AZADIND - TradingView",
-    "Azad Engineering promoter sells 5.4% stake; Akash Bhanshali raises stake in Greenlam Industries - Moneycontrol.com",
-    "Azad Engineering promoter Rakesh Chopdar sells 5.42% stake for ₹835.62 crore - scanx.trade"
-   ],
+   "news": [],
    "name": "Azad Engineering Ltd."
   },
   {
@@ -1513,11 +1509,7 @@
    "buy": false,
    "setup": null,
    "stop": 2189.66,
-   "news": [
-    "BALKRISIND Forecast — Price Target — Prediction for 2027 - TradingView",
-    "We Think That There Are More Issues For Balkrishna Industries (NSE:BALKRISIND) Than Just Sluggish Earnings - Simply Wall St",
-    "Balkrishna Industries (NSE:BALKRISIND): What Is the Record Date for Its 2nd Interim Dividend FY27? - Kalkine India"
-   ],
+   "news": [],
    "name": "Balkrishna Industries Ltd."
   },
   {
@@ -1677,7 +1669,7 @@
    "news": [
     "We Think That There Are Issues Underlying Belrise Industries' (NSE:BELRISE) Earnings - Simply Wall St",
     "Trade Spotlight: How should you trade Hero MotoCorp, InterGlobe Aviation, Eternal, Belrise Industries,... - Moneycontrol.com",
-    "BELRISE Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Belrise Industries Ltd Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
    ],
    "name": "Belrise Industries Ltd."
   },
@@ -1790,8 +1782,8 @@
    "setup": null,
    "stop": 1739.9,
    "news": [
-    "Bharat Forge (NSEI:BHARATFORG) Stock Forecast & Analyst Predictions - Simply Wall St",
     "BHARATFORG Forecast — Price Target — Prediction for 2027 - TradingView",
+    "We Think You Can Look Beyond Bharat Forge's (NSE:BHARATFORG) Lackluster Earnings - Simply Wall St",
     "Bharat Forge Share Price News: Today's Decline and Metrics - Univest"
    ],
    "name": "Bharat Forge Ltd."
@@ -2021,8 +2013,8 @@
    "stop": 53559.26,
    "news": [
     "BOSCHLTD Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Bosch Ltd. Share Price at New 52-Week High: Key Analysis - Univest",
-    "Bosch Ltd. Share Price Today - Bosch Ltd. Stock Price Live NSE/BSE - CNBC TV18"
+    "Bosch Ltd. Share Price Today - Bosch Ltd. Stock Price Live NSE/BSE - CNBC TV18",
+    "Bosch Ltd. Share Price at New 52-Week High: Key Analysis - Univest"
    ],
    "name": "Bosch Ltd."
   },
@@ -2067,7 +2059,7 @@
    "stop": 557.63,
    "news": [
     "Brigade Enterprises (NSEI:BRIGADE) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Nifty Realty hits 52-wk high, up 3% led by Prestige, Brigade Enterprises - Business Standard",
+    "Nifty Realty index soars 3%; Anant Raj, Brigade rally up to 9% - Business Standard",
     "Brigade Enterprises shares rally 4% on signing agreement with US-based HealthEdge - Upstox"
    ],
    "name": "Brigade Enterprises Ltd."
@@ -2272,11 +2264,7 @@
    "buy": false,
    "setup": null,
    "stop": 126.76,
-   "news": [
-    "CANBK Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Canara Bank shares in focus as its board approves plan to raise capital up to ₹8,500 crore for FY27 - Upstox",
-    "With EPS Growth And More, Canara Bank (NSE:CANBK) Makes An Interesting Case - Simply Wall St"
-   ],
+   "news": [],
    "name": "Canara Bank"
   },
   {
@@ -2387,11 +2375,7 @@
    "buy": false,
    "setup": null,
    "stop": 2340.2,
-   "news": [
-    "CarTrade Tech (NSEI:CARTRADE) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "CARTRADE Forecast — Price Target — Prediction for 2027 - TradingView",
-    "CarTrade Tech Share Price Rises 3.43% After ESOP Filing - HDFC Sky"
-   ],
+   "news": [],
    "name": "Cartrade Tech Ltd."
   },
   {
@@ -2573,9 +2557,9 @@
    "setup": null,
    "stop": 736.85,
    "news": [
-    "Choice International Share Price - Live NSE: CHOICEIN Stock Price & Chart - Upstox",
     "Choice International signs Orbis investment deal - Kalkine India",
-    "Choice International Insider Lowered Holding By 31% During Last Year - Simply Wall St"
+    "Choice International Insider Lowered Holding By 31% During Last Year - Simply Wall St",
+    "Choice International Limited (NSE:CHOICEIN) Signs Pact for Custody Business Stake - Kalkine India"
    ],
    "name": "Choice International Ltd."
   },
@@ -2596,9 +2580,9 @@
    "setup": null,
    "stop": 1305.76,
    "news": [
+    "Cholamandalam Financial Holdings Limited (NSE:CHOLAHLDNG) Discloses IRDAI Penalty on Chola MS - Kalkine India",
     "CHOLAHLDNG Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Here's Why We Think Cholamandalam Financial Holdings (NSE:CHOLAHLDNG) Might Deserve Your Attention Today - Simply Wall St",
-    "Pros and Cons of Investing in Cholamandalam Financial Holdings Share: 2026 Guide - Univest"
+    "Here's Why We Think Cholamandalam Financial Holdings (NSE:CHOLAHLDNG) Might Deserve Your Attention Today - Simply Wall St"
    ],
    "name": "Cholamandalam Financial Holdings Ltd."
   },
@@ -2618,11 +2602,7 @@
    "buy": false,
    "setup": null,
    "stop": 1618.56,
-   "news": [
-    "CHOLAFIN Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Here's Why Cholamandalam Investment and Finance (NSE:CHOLAFIN) Has Caught The Eye Of Investors - Simply Wall St",
-    "Cholamandalam Finance (NSE: CHOLAFIN) Stock Analysis: RSI, AUM & Key Levels - Kalkine India"
-   ],
+   "news": [],
    "name": "Cholamandalam Investment and Finance Company Ltd."
   },
   {
@@ -2828,8 +2808,8 @@
    "stop": 683.98,
    "news": [
     "Pine Labs And CAMS Shares Rally As RBI Expands Account Aggregator Interoperability - Kotak Neo",
-    "CAMS Standalone June 2026 Net Sales at Rs 353.05 crore, up 5.58% Y-o-Y - Moneycontrol.com",
-    "Angel One, BSE, CAMS, CDSL shares fall up to 4% after NSE CEO's STT remark - Business Standard"
+    "Angel One, BSE, CAMS, CDSL shares fall up to 4% after NSE CEO's STT remark - Business Standard",
+    "CAMS Standalone June 2026 Net Sales at Rs 353.05 crore, up 5.58% Y-o-Y - Moneycontrol.com"
    ],
    "name": "Computer Age Management Services Ltd."
   },
@@ -2874,8 +2854,8 @@
    "stop": 389.8,
    "news": [
     "Container Corp share price jumps 6%; here's what's fuelling Navratna stock - Business Standard",
-    "TCS, Welspun Corp, CONCOR among buzzing stocks as SENSEX falls nearly 500 pts, NIFTY below 24,100 - Upstox",
-    "CONCOR Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo"
+    "CONCOR Forecast — Price Target — Prediction for 2027 - TradingView",
+    "TCS, Welspun Corp, CONCOR among buzzing stocks as SENSEX falls nearly 500 pts, NIFTY below 24,100 - Upstox"
    ],
    "name": "Container Corporation of India Ltd."
   },
@@ -2897,8 +2877,8 @@
    "stop": 1875.12,
    "news": [
     "Coromandel International (NSEI:COROMANDEL) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "COROMANDEL Forecast — Price Target — Prediction for 2027 - TradingView",
-    "FACT, Coromandel, GSFC shares gain up to 9% as Union Cabinet clears Rs 62,370 crore fertiliser subsidy - Moneycontrol.com"
+    "Coromandel International ESOP Allotment December 2026 - Kalkine India",
+    "COROMANDEL Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Coromandel International Ltd."
   },
@@ -2920,8 +2900,8 @@
    "stop": 11546.32,
    "news": [
     "Craftsman Automation (NSEI:CRAFTSMAN) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Craftsman Automation Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
-    "Craftsman Automation shares soar 4% to 52-week high on raising ₹2,000 crore via QIPs; check details - Upstox"
+    "Craftsman Automation shares soar 4% to 52-week high on raising ₹2,000 crore via QIPs; check details - Upstox",
+    "Craftsman Consolidated June 2026 Net Sales at Rs 2,431.58 crore, up 36.3% Y-o-Y - Moneycontrol.com"
    ],
    "name": "Craftsman Automation Ltd."
   },
@@ -2990,7 +2970,7 @@
    "news": [
     "CUMMINSIND Forecast — Price Target — Prediction for 2027 - TradingView",
     "Here's Why Cummins India (NSE:CUMMINSIND) Has Caught The Eye Of Investors - Simply Wall St",
-    "CUMMINSIND Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo"
+    "Income Investors Should Know That Cummins India Limited (NSE:CUMMINSIND) Goes Ex-Dividend Soon - Webull"
    ],
    "name": "Cummins India Ltd."
   },
@@ -3011,9 +2991,9 @@
    "setup": null,
    "stop": 420.71,
    "news": [
+    "Cupid Limited Sets March 9 Record Date for 4:1 Bonus Share Allotment - scanx.trade",
     "New highs: Cupid, Meesho, Radico, MCX, Angel One among 16 Nifty 500 stocks - Business Standard",
-    "Cupid Share Price Today: Stock Hits Record High After Nifty Smallcap 250 Inclusion; $10 Million Inflow Seen - India Infoline",
-    "Cupid shares surge 30% in six sessions, hit fresh 52-week high; Here is why stock is rallying - Upstox"
+    "Cupid Share Price Today: Stock Hits Record High After Nifty Smallcap 250 Inclusion; $10 Million Inflow Seen - India Infoline"
    ],
    "name": "Cupid Ltd."
   },
@@ -3057,9 +3037,9 @@
    "setup": null,
    "stop": 749.06,
    "news": [
-    "DLF Forecast — Price Target — Prediction for 2027 - TradingView",
     "Nifty Realty index surges 14% in November; DLF hits 52-week high - Business Standard",
-    "DLF shares rise over 2% in Friday's session - Moneycontrol.com"
+    "DLF shares rise over 2% in Friday's session - Moneycontrol.com",
+    "DLF Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "DLF Ltd."
   },
@@ -3220,7 +3200,7 @@
    "news": [
     "Delhivery trades near 4-year high; Brokerages see up to 19% upside on stock - Business Standard",
     "Delhivery shares rise 3% as Motilal Oswal sees up to 26% upside on strong volume growth, cost control - Moneycontrol.com",
-    "Delhivery shares in focus as arm receives RBI approval for NBFC licence; all you need to know - Upstox"
+    "Delhivery Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
    ],
    "name": "Delhivery Ltd."
   },
@@ -3243,7 +3223,7 @@
    "news": [
     "DEVYANI Share Price Today - Devyani International on NSE/BSE - scanx.trade",
     "Devyani Intl, Sapphire Foods shares rise up to 9% on approval from NSE, BSE for merger - Moneycontrol.com",
-    "Devyani International Ltd Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
+    "Devyani International sinks 8% from day's high despite Q2 turnaround - Business Standard"
    ],
    "name": "Devyani International Ltd."
   },
@@ -3312,7 +3292,7 @@
    "news": [
     "LALPATHLAB Stock Price and Chart — NSE:LALPATHLAB - TradingView",
     "Dr. Lal PathLabs (NSEI:LALPATHLAB) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Dr. Lal Path Labs Q1 profit jumps 28% YoY, dividend of ₹5 apiece declared; shares gain over 2% - Upstox"
+    "Dr Lal PathLab Consolidated March 2026 Net Sales at Rs 702.70 crore, up 16.61% Y-o-Y - Moneycontrol.com"
    ],
    "name": "Dr. Lal Path Labs Ltd."
   },
@@ -3404,7 +3384,7 @@
    "news": [
     "Embassy Developments Shares Surge 8% Before Paring Gains - HDFC Sky",
     "Embassy REIT set to enter Nifty 500, Nifty Midcap 150 from September 30 - Business Standard",
-    "Embassy Developments EMBDL Promoter Acquires 2.48 Lakh Shares - Kalkine India"
+    "Embassy Developments shares rally 8% as board gave nod for ₹160 crore fundraising via NCDs; details here - Upstox"
    ],
    "name": "EMBASSY OFFICE PARKS REIT"
   },
@@ -3562,11 +3542,7 @@
    "buy": false,
    "setup": null,
    "stop": 2351.24,
-   "news": [
-    "Endurance Technologies (NSEI:ENDURANCE) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "ENDURANCE Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Endurance Technologies shares fall 2.11%; stock among top losers on Nifty Midcap 150 - Moneycontrol.com"
-   ],
+   "news": [],
    "name": "Endurance Technologies Ltd."
   },
   {
@@ -3588,7 +3564,7 @@
    "news": [
     "What Is Engineers India Limited's (NSE:ENGINERSIN) Share Price Doing? - Simply Wall St",
     "Engineers India (NSE:ENGINERSIN) Announces Transfer of Unclaimed Shares to IEPF for FY 2019-20 Dividends - Kalkine Media",
-    "Does Engineers India (NSE:ENGINERSIN) Deserve A Spot On Your Watchlist? - Simply Wall St"
+    "Engineers India Share Price Rises on Results - Kalkine India"
    ],
    "name": "Engineers India Ltd."
   },
@@ -4208,8 +4184,8 @@
    "stop": 961.16,
    "news": [
     "Godrej Industries Share Price - Live NSE: GODREJIND Stock Price & Chart - Upstox",
-    "Godrej Industries (NSEI:GODREJIND) - Stock Analysis - Simply Wall St",
-    "Godrej Ind Consolidated March 2026 Net Sales at Rs 7,693.72 crore, up 33.12% Y-o-Y - Moneycontrol.com"
+    "Godrej Ind Consolidated March 2026 Net Sales at Rs 7,693.72 crore, up 33.12% Y-o-Y - Moneycontrol.com",
+    "If EPS Growth Is Important To You, Godrej Industries (NSE:GODREJIND) Presents An Opportunity - Simply Wall St"
    ],
    "name": "Godrej Industries Ltd."
   },
@@ -4298,11 +4274,7 @@
    "buy": false,
    "setup": null,
    "stop": 2926.06,
-   "news": [
-    "GRASIM Share Price Today - Grasim Industries on NSE/BSE - scanx.trade",
-    "Grasim Industries (NSE:GRASIM) Sets Up Aditya Birla Insulators Limited - Kalkine India",
-    "Grasim shares jump 5% as brokerages bullish on company post Q4 results - Moneycontrol.com"
-   ],
+   "news": [],
    "name": "Grasim Industries Ltd."
   },
   {
@@ -4322,9 +4294,9 @@
    "setup": null,
    "stop": 1360.72,
    "news": [
-    "Gravita India Share Price - Upstox",
     "GRAVITA Share Price Today - Gravita India on NSE/BSE - scanx.trade",
-    "Gravita India (NSE:GRAVITA): What Did Executives Discuss at the December 2026 Investor Meeting? - Kalkine India"
+    "Gravita India (NSE:GRAVITA): What Did Executives Discuss at the December 2026 Investor Meeting? - Kalkine India",
+    "Gravita India (NSEI:GRAVITA) Stock Forecast & Analyst Predictions - Simply Wall St"
    ],
    "name": "Gravita India Ltd."
   },
@@ -4369,8 +4341,8 @@
    "stop": 5042.62,
    "news": [
     "FLUOROCHEM Share Price Today - Gujarat Fluorochemicals on NSE/BSE - scanx.trade",
-    "FLUOROCHEM Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Gujarat Fluorochemicals (NSEI:FLUOROCHEM) Stock Forecast & Analyst Predictions - Simply Wall St"
+    "Gujarat Fluorochemicals Limited (FLUOROCHEM.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
+    "FLUOROCHEM Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Gujarat Fluorochemicals Ltd."
   },
@@ -4436,11 +4408,7 @@
    "buy": false,
    "setup": null,
    "stop": 1421.26,
-   "news": [
-    "HCL Technologies Share Price - Live NSE: HCLTECH Stock Price & Chart - Upstox",
-    "HCLTECH Forecast — Price Target — Prediction for 2027 - TradingView",
-    "IT shares trade mixed post Accenture earnings; HCL Tech, Infy down up to 4% - Business Standard"
-   ],
+   "news": [],
    "name": "HCL Technologies Ltd."
   },
   {
@@ -4598,9 +4566,9 @@
    "setup": null,
    "stop": 1046.8,
    "news": [
+    "Havells share price drops 6% despite rise in Q4 PAT; what factors are weighing down the stock? - Upstox",
     "Havells, KEI: W&C stocks fall up to 16% in one week post UltraTech's entry - Business Standard",
-    "Havells India shares fall 6% as margin pressure persists; Nomura reduces its price target - Moneycontrol.com",
-    "Havells share price drops 6% despite rise in Q4 PAT; what factors are weighing down the stock? - Upstox"
+    "Havells India shares fall 6% as margin pressure persists; Nomura reduces its price target - Moneycontrol.com"
    ],
    "name": "Havells India Ltd."
   },
@@ -4621,8 +4589,8 @@
    "setup": null,
    "stop": 5097.78,
    "news": [
+    "Hero MotoCorp Limited (NSE:HEROMOTOCO) Sends IEPF Reminder on FY2019-20 Interim Dividend - Kalkine India",
     "Hero MotoCorp (NSE:HEROMOTOCO) Could Be A Buy For Its Upcoming Dividend - Simply Wall St",
-    "Hero MotoCorp (NSE:HEROMOTOCO) October 2026 Sales: 7,34,403 Units, Up 16% YoY - Kalkine India",
     "HEROMOTOCO Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Hero MotoCorp Ltd."
@@ -4712,7 +4680,11 @@
    "buy": false,
    "setup": null,
    "stop": 5190.58,
-   "news": [],
+   "news": [
+    "HAL Share Price - Upstox",
+    "BEML, Bharat Dynamics, GRSE, and HAL share price display buying interest. What's driving the rally? - India Infoline",
+    "HAL Q2 FY2026-27 Results: Share Price Falls 4% Despite 16% Profit Growth In Q2 FY27; Revenue Climbs 15% - Kotak Neo"
+   ],
    "name": "Hindustan Aeronautics Ltd."
   },
   {
@@ -4803,7 +4775,7 @@
    "news": [
     "Hindustan Zinc Shares Fall 3% on Govt Stake-Sale Speculation Worth ₹4,000 Crore - NiftyTrader",
     "Hindustan Zinc shares advance 3%, stock jumps 15% in 1 month; key updates for market participants - Upstox",
-    "HINDZINC Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Hindustan Zinc up 5% as Jefferies sees earnings boost on firm metal prices - Business Standard"
    ],
    "name": "Hindustan Zinc Ltd."
   },
@@ -4941,7 +4913,7 @@
    "news": [
     "HYUNDAI Stock Price and Chart — NSE:HYUNDAI - TradingView",
     "Hyundai Share Price Edges Higher after Q2 Revenue Grows 18.5%, Record in Quarterly Sales, But Profit Falls 23.9% - Kotak Neo",
-    "Hyundai Motor India stock jumps 7% after Q1; brokerages bullish, eye volume recovery for earnings growth - Moneycontrol.com"
+    "Hyundai Motor India shares rise over 9% on healthy FY27 guidance despite 34% drop in Q1 profit - Upstox"
    ],
    "name": "Hyundai Motor India Ltd."
   },
@@ -5263,7 +5235,7 @@
    "news": [
     "ITI Share Price Today - ITI on NSE/BSE - scanx.trade",
     "ITI share price surges over 15% in volatile trade amid heavy volumes - Business Standard",
-    "ITI shares: 111% returns in 5 years! Telco stock price hits 20% upper circuit | Time to book profits or hold? - TradingView"
+    "ITI Ltd. Share Price Today - ITI Ltd. Stock Price Live NSE/BSE - CNBC TV18"
    ],
    "name": "ITI Ltd."
   },
@@ -5284,9 +5256,9 @@
    "setup": null,
    "stop": 270.85,
    "news": [
+    "INDIACEM Forecast — Price Target — Prediction for 2027 - TradingView",
     "The India Cements Share Price Today: Valuation and Fall - Univest",
-    "The India Cements Limited's (NSE:INDIACEM) Intrinsic Value Is Potentially 25% Below Its Share Price - Simply Wall St",
-    "India Cements Ltd - Equitypandit"
+    "The India Cements Limited's (NSE:INDIACEM) Intrinsic Value Is Potentially 25% Below Its Share Price - Simply Wall St"
    ],
    "name": "India Cements Ltd."
   },
@@ -5332,7 +5304,7 @@
    "news": [
     "INDIANB Share Price Today - Indian Bank on NSE/BSE - scanx.trade",
     "Union Bank of India Share Price - Live NSE: UNIONBANK Stock Price & Chart - Upstox",
-    "Asset Reconstruction Company (India) Share Price Today Live NSE/BSE Graph & Chart - Kotak Neo"
+    "Airpro Technology India Share Price Today Live NSE/BSE Graph & Chart - Kotak Neo"
    ],
    "name": "Indian Bank"
   },
@@ -5493,7 +5465,7 @@
    "news": [
     "NSE F&O Changes From November 25: IREDA and IEX Exit Derivatives Segment; Acutaas Chemicals and Apar Industries Added - Kotak Neo",
     "IREDA board seeks waiver of ₹12.58 lakh exchange fines - scanx.trade",
-    "IREDA Share Price Gains 20% In Seven Sessions After Q2 FY27 Loan Disbursements Rise 31% And Net NPAs Improve - Kotak Neo"
+    "IREDA Board Approves Up to ₹2,994 Crore QIP With 3.76% Dilution Cap: What It Means for PSU Shares - Kotak Neo"
    ],
    "name": "Indian Renewable Energy Development Agency Ltd."
   },
@@ -5516,7 +5488,7 @@
    "news": [
     "IGL Spirits Ltd. Share Price Today - IGL Spirits Ltd. Stock Price Live NSE/BSE - CNBC TV18",
     "IGL stock jumps over 2% after CNG price hike; Citi sees 22% upside, but margin pressure may persist - Moneycontrol.com",
-    "IGL Spirits Ltd Share Price Today NSE/BSE Charts - Alice Blue"
+    "IGL Spirits Ltd. Share Price Today | IGL Spirits Live NSE/BSE - Value Research"
    ],
    "name": "Indraprastha Gas Ltd."
   },
@@ -5539,7 +5511,7 @@
    "news": [
     "Indus Towers (NSEI:INDUSTOWER) Stock Forecast & Analyst Predictions - Simply Wall St",
     "Indus Towers shares drop 4%, fall most in a month; here is why - Upstox",
-    "Top 2 stocks to buy or sell tomorrow: Laurus Labs, Indus Towers by Chandan Taparia - Check stop-loss, targets - Livemint"
+    "INDUSTOWER Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Indus Towers Ltd."
   },
@@ -5562,7 +5534,7 @@
    "news": [
     "Weekly Recap: IndusInd Bank NCLAT notice and GCC Banking vertical launch - TradingView",
     "Nifty outlook: Buy the dips, says Angel One; likes IndusInd Bk, Zydus Life - Business Standard",
-    "Investors in IndusInd Bank (NSE:INDUSINDBK) from three years ago are still down 24%, even after 3.9% gain this past week - Simply Wall St"
+    "IndusInd Bank (NSE:INDUSINDBK) Q2 FY27 Board Outcome Explained - Kalkine India"
    ],
    "name": "IndusInd Bank Ltd."
   },
@@ -5606,9 +5578,9 @@
    "setup": null,
    "stop": 1150.28,
    "news": [
-    "Infosys Limited (INFY.NS) stock price, news, quote and history - Yahoo Finance UK",
+    "Infosys Limited (INFY.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
     "Infosys Share Price Today: Fundamentals and Sector View - Univest",
-    "INFY Share Price Today - Infosys Ltd. Stock Price Live NSE/BSE - Univest"
+    "Infosys Ltd (INFY) Share Price Today, Live Chart and News - TechGraph"
    ],
    "name": "Infosys Ltd."
   },
@@ -5630,8 +5602,8 @@
    "stop": 47.11,
    "news": [
     "Inox Wind Share Price Crashes 10% to ₹58 After Q2 Profit Falls 36%, CEO Resigns; Why Is the Stock Falling? - Kotak Neo",
-    "Inox Wind (NSEI:INOXWIND) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Inox Wind: 42% fall in Q2 PAT, margin squeeze hammers stock by 10% - Business Standard"
+    "Inox Wind: 42% fall in Q2 PAT, margin squeeze hammers stock by 10% - Business Standard",
+    "Inox Wind (NSEI:INOXWIND) Stock Forecast & Analyst Predictions - Simply Wall St"
    ],
    "name": "Inox Wind Ltd."
   },
@@ -5653,8 +5625,8 @@
    "stop": 542.52,
    "news": [
     "Intellect Design Arena Share Price Falls After Company Reports Cybersecurity Incident Affecting IT Assets - Kotak Neo",
-    "Intellect Design Arena Cyber Incident: NSE:INTELLECT Update - Kalkine India",
-    "Intellect Design Arena (NSEI:INTELLECT) Stock Forecast & Analyst Predictions - Simply Wall St"
+    "Intellect Design Arena (NSEI:INTELLECT) Stock Forecast & Analyst Predictions - Simply Wall St",
+    "Intellect Design Arena Falls 1.58% Despite Canada Deal Win - HDFC Sky"
    ],
    "name": "Intellect Design Arena Ltd."
   },
@@ -5698,7 +5670,7 @@
    "setup": null,
    "stop": 447.26,
    "news": [
-    "IGIL Standalone June 2026 Net Sales at Rs 286.16 crore, up 22.22% Y-o-Y - Moneycontrol.com",
+    "International Gemological Institute shares hit 10% upper circuit as Q2 net profit rises 43% YoY - Moneycontrol.com",
     "Here's What We Like About International Gemological Institute's (NSE:IGIL) Upcoming Dividend - Simply Wall St",
     "IGI (NSE:IGIL) Promoter Plans Block Deal Sale of Up to 1.55% Stake - Kalkine India"
    ],
@@ -5858,7 +5830,11 @@
    "buy": false,
    "setup": null,
    "stop": 117.83,
-   "news": [],
+   "news": [
+    "JSW Cement Share Price Surges 10% Intraday to Near 52-Week High Despite Broader Stock Market Sell-Off - Kotak Neo",
+    "JSW CEMENT LIMITED Share Price - Live NSE: JSWCEMENT Stock Price & Chart - Upstox",
+    "JSWCEMENT Forecast — Price Target — Prediction for 2027 - TradingView"
+   ],
    "name": "JSW Cement Ltd."
   },
   {
@@ -5925,8 +5901,8 @@
    "stop": 1287.02,
    "news": [
     "JSW Steel (NSEI:JSWSTEEL) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "JSWSTEEL Forecast — Price Target — Prediction for 2027 - TradingView",
-    "JSW Steel shares in spotlight as crude steel production climbs 4% YoY to 24 lakh tonnes in July; check key numbers - Upstox"
+    "JSW Steel shares in spotlight as crude steel production climbs 4% YoY to 24 lakh tonnes in July; check key numbers - Upstox",
+    "JSWSTEEL Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "JSW Steel Ltd."
   },
@@ -5972,7 +5948,7 @@
    "news": [
     "NSE Stocks in Focus: JP Power, Vodafone Idea, PC Jeweller - HDFC Sky",
     "JP Power shares rise up to 20% after Adani Power acquires stake - TradingView",
-    "Vodafone Idea, JP Power, Suzlon among most traded stocks on NSE today, 26 May 2026 - Livemint"
+    "Jaiprakash Power Ventures JPPOWER Trading Window Closed Q2 FY27 - Kalkine India"
    ],
    "name": "Jaiprakash Power Ventures Ltd."
   },
@@ -6225,7 +6201,7 @@
    "news": [
     "Havells, KEI: W&C stocks fall up to 16% in one week post UltraTech's entry - Business Standard",
     "KEI Industries shares up 5% as Q1 profit jumps 40%; board approves ₹700cr capacity expansion - Moneycontrol.com",
-    "Cable Stocks Crash: KEI, Polycab, RR Kabel, Finolex Fall Upto 8% As UltraTech Launches Ultravolt - Kotak Neo"
+    "Here's Why KEI Industries (NSE:KEI) Has Caught The Eye Of Investors - Simply Wall St"
    ],
    "name": "KEI Industries Ltd."
   },
@@ -6269,9 +6245,9 @@
    "setup": null,
    "stop": 605.07,
    "news": [
-    "KSB (NSEI:KSB) - Stock Analysis - Simply Wall St",
     "KSB shares jump over 9% after pump maker secures ₹118 crore export order from Dangote Projects - Upstox",
-    "KSB Pumps Standalone June 2026 Net Sales at Rs 690.70 crore, up 3.6% Y-o-Y - Moneycontrol.com"
+    "KSB Pumps Standalone June 2026 Net Sales at Rs 690.70 crore, up 3.6% Y-o-Y - Moneycontrol.com",
+    "KSB share price jumps 10% after Rs.118 crore international order - Check details, share performance - TradingView"
    ],
    "name": "KSB Ltd."
   },
@@ -6455,7 +6431,7 @@
    "stop": 1489.14,
    "news": [
     "Kirloskar Brothers Share Price - Upstox",
-    "Kirloskar Brothers Shares Rise Sharply Today - Kalkine India",
+    "Kirloskar Brothers Share Price today: price action review - Univest",
     "KIRLOSBROS Share Price Today - Kirloskar Brothers on NSE/BSE - scanx.trade"
    ],
    "name": "Kirloskar Brothers Ltd."
@@ -6501,7 +6477,7 @@
    "stop": 498.42,
    "news": [
     "Kotak Mahindra Bank shares gain over 3% after Anup Kumar Saha named new MD & CEO - Moneycontrol.com",
-    "Kotak Mahindra Bank Share Price near 52-week high, valuation - Univest",
+    "Kotak Mahindra Bank Share Price Near 52-Week High Today - Univest",
     "KOTAKBANK Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Kotak Mahindra Bank Ltd."
@@ -6660,7 +6636,11 @@
    "buy": false,
    "setup": null,
    "stop": 4187.58,
-   "news": [],
+   "news": [
+    "LTI Mindtree Share Price - Live NSE: LTM Stock Price & Chart - Upstox",
+    "LTM soars 8%, hits over 3-month high on huge volumes; surges 26% in 1 month - Business Standard",
+    "LTM Stock Price and Chart — NSE:LTM - TradingView"
+   ],
    "name": "LTM Ltd."
   },
   {
@@ -6726,9 +6706,9 @@
    "setup": null,
    "stop": 118.57,
    "news": [
-    "Lemon Tree Hotels (NSEI:LEMONTREE) Stock Forecast & Analyst Predictions - Simply Wall St",
     "Lemon Tree Hotels gets NSE, BSE no-objection for composite scheme - scanx.trade",
-    "LEMONTREE Forecast — Price Target — Prediction for 2027 - TradingView"
+    "LEMONTREE Forecast — Price Target — Prediction for 2027 - TradingView",
+    "Volumes jump at Lemon Tree Hotels Ltd counter - Business Standard"
    ],
    "name": "Lemon Tree Hotels Ltd."
   },
@@ -6773,8 +6753,8 @@
    "stop": 392.36,
    "news": [
     "NSE Overtakes LIC as Valuation Hits ₹5.12 Lakh Crore - NiftyTrader",
-    "LIC Said to Lead Bidding in NSE’s $2.4 Billion India IPO - Bloomberg.com",
-    "LICI Forecast — Price Target — Prediction for 2027 - TradingView"
+    "LICI Forecast — Price Target — Prediction for 2027 - TradingView",
+    "LIC OFS 2026 Explained: Why LIC Shares Fell Over 7%, What the ₹382 Offer Means for Investors - India Infoline"
    ],
    "name": "Life Insurance Corporation of India"
   },
@@ -6817,7 +6797,11 @@
    "buy": false,
    "setup": null,
    "stop": 1416.04,
-   "news": [],
+   "news": [
+    "LLOYDSME Forecast — Price Target — Prediction for 2027 - TradingView",
+    "Lloyds Metals and Energy (NSE:LLOYDSME) Shareholders Should Be Cautious Despite Solid Earnings - Simply Wall St",
+    "Analysts Have Just Cut Their Lloyds Metals and Energy Limited (NSE:LLOYDSME) Revenue Estimates By 12% - Simply Wall St"
+   ],
    "name": "Lloyds Metals And Energy Ltd."
   },
   {
@@ -6860,8 +6844,8 @@
    "setup": null,
    "stop": 2010.7,
    "news": [
+    "Stock Picks Today: NSE, ABB India, Lupin, Syrma And More On Brokerages' Radar - NDTV Profit",
     "Lupin shares recover from six-month low after 1.8% fall; Citi downgrades stock to Sell - Moneycontrol.com",
-    "LUPIN Forecast — Price Target — Prediction for 2027 - TradingView",
     "Lupin Q1 FY27 Results on August 6: Revenue Seen Up to ₹7,096 Crore; US Business and Margins in Focus - NiftyTrader"
    ],
    "name": "Lupin Ltd."
@@ -6931,7 +6915,7 @@
    "news": [
     "MTAR Tech shares hit 20% upper circuit on SpaceX-Bloom Energy deal: Here's why - Moneycontrol.com",
     "MTAR Technologies (NSEI:MTARTECH) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "MTARTECH Forecast — Price Target — Prediction for 2027 - TradingView"
+    "MTARTECH Stock Price and Chart — NSE:MTARTECH - TradingView"
    ],
    "name": "MTAR Technologies Ltd."
   },
@@ -7069,7 +7053,7 @@
    "news": [
     "Mankind Pharma shares fall 6% despite 30% Q1 PAT growth; here's why - Business Standard",
     "Mankind Pharma, Zydus Lifesciences Slip After Supreme Court Pharma Directive - Kotak Neo",
-    "MANKIND Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Mankind Pharma Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit"
    ],
    "name": "Mankind Pharma Ltd."
   },
@@ -7092,7 +7076,7 @@
    "news": [
     "Marico Limited (MARICO.NS) Stock Price, News, Quote & History - Yahoo! Finance Canada",
     "Marico shares spurt 6% on robust Q2 earnings, positive revision in guidance - Business Standard",
-    "MARICO Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Marico Standalone March 2026 Net Sales at Rs 2,205.00 crore, up 17.91% Y-o-Y - Moneycontrol.com"
    ],
    "name": "Marico Ltd."
   },
@@ -7321,8 +7305,8 @@
    "stop": 3797.12,
    "news": [
     "MCX Option Chain: Live NSE Option Chain Data, OI & Price - Kotak Neo",
-    "MCX Share Price Today - MCX on NSE/BSE - scanx.trade",
-    "Stock Market Holidays 2027: NSE, BSE and MCX List - Alice Blue"
+    "MCX Share Price - Upstox",
+    "MCX Share Price Today - MCX on NSE/BSE - scanx.trade"
    ],
    "name": "Multi Commodity Exchange of India Ltd."
   },
@@ -7391,7 +7375,7 @@
    "news": [
     "NBCC shares gain on bagging ₹108.85 crore orders - Moneycontrol.com",
     "NBCC Shares Touch Day High After Rs 235 Crore ITBP Order Win - Equitypandit",
-    "NBCC India bags four orders worth over ₹501 crore; stock slips 3% - Upstox"
+    "NBCC Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "NBCC (India) Ltd."
   },
@@ -7551,8 +7535,8 @@
    "stop": 313.83,
    "news": [
     "NTPC fined Rs 5.31 lakh each by BSE and NSE for Q4FY26 - scanx.trade",
-    "BSE, NSE Impose Over Rs 59 Cr Penalty on NTPC, SJVN, REC for Non-Compliance - HDFC Sky",
-    "NPTC shares climb 2% as Q1 profit jumps 12% YoY, revenue soars 8%; here’s what analysts said - Upstox"
+    "NPTC shares climb 2% as Q1 profit jumps 12% YoY, revenue soars 8%; here’s what analysts said - Upstox",
+    "BSE, NSE Impose Over Rs 59 Cr Penalty on NTPC, SJVN, REC for Non-Compliance - HDFC Sky"
    ],
    "name": "NTPC Ltd."
   },
@@ -7688,7 +7672,7 @@
    "setup": null,
    "stop": 4021.56,
    "news": [
-    "NETWEB Share Price Today - Netweb Technologies on NSE/BSE - scanx.trade",
+    "Netweb Technologies closes ₹1,200 crore QIP at ₹4,790 per share - scanx.trade",
     "Netweb Technologies shares fall over 3% after Rs 1,200 crore QIP - Moneycontrol.com",
     "Netweb Technologies tanks 10%; what's dragging this multibagger stock? - Business Standard"
    ],
@@ -7711,8 +7695,8 @@
    "setup": null,
    "stop": 20880.36,
    "news": [
-    "Neuland Lab Share Price - Live NSE: NEULANDLAB Stock Price & Chart - Upstox",
     "NEULANDLAB Forecast — Price Target — Prediction for 2027 - TradingView",
+    "Neuland Laboratories shares surge over 11%, hit record high on strong June quarter earnings - Upstox",
     "Neuland Laboratories (NSEI:NEULANDLAB) Stock Forecast & Analyst Predictions - Simply Wall St"
    ],
    "name": "Neuland Laboratories Ltd."
@@ -7758,8 +7742,8 @@
    "stop": 1659.0,
    "news": [
     "Nuvama Wealth Management ESOP Allotment December 2026 - Kalkine India",
-    "NUVAMA Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Capital Market stocks: HDFC AMC, MOFSL, Nuvama rally up to 6%; here's why - Business Standard"
+    "NSE Shares In Focus: Nuvama Initiates With 'Buy'. Check Target Price - NDTV Profit",
+    "NSE shares hit fresh highs, rise over 2%; Nuvama sees 14% upside, calls the stock exchange a ‘compelling buy’ - Livemint"
    ],
    "name": "Nuvama Wealth Management Ltd."
   },
@@ -7782,7 +7766,7 @@
    "news": [
     "Nuvoco Vistas shares zoom 13% after strong Q1 results; buy, sell or hold? - Business Standard",
     "Nuvoco Vistas to acquire 26% stake in CleanMax SPV, shares gain - Moneycontrol.com",
-    "NUVOCO Forecast — Price Target — Prediction for 2027 - TradingView"
+    "Nuvoco Vistas share price rallies 12% on strong Q1 results FY27. Should you buy or sell? - Livemint"
    ],
    "name": "Nuvoco Vistas Corporation Ltd."
   },
@@ -7895,9 +7879,9 @@
    "setup": null,
    "stop": 965.99,
    "news": [
-    "Olectra Greentech Limited Estimates – NSE:OLECTRA - TradingView",
     "Olectra Greentech Ltd. Peer Comparison – Compare with Others - Value Research",
-    "Stocks to buy: Sagar Doshi suggests Olectra Greentech, Gail, HAL shares to buy - Livemint"
+    "Olectra Greentech Limited Estimates – NSE:OLECTRA - TradingView",
+    "Olectra Greentech Ltd. Share Price Drop: Market Cap, Peers - Univest"
    ],
    "name": "Olectra Greentech Ltd."
   },
@@ -8174,7 +8158,7 @@
    "news": [
     "Paradeep Phosphates Ltd. Estimates – NSE:PARADEEP - TradingView",
     "Volumes jump at Paradeep Phosphates Ltd counter - Business Standard",
-    "Suzlon, Voda Idea, Paradeep Phos Lead NSE Volume Action - HDFC Sky"
+    "Paradeep Phosphates shares gains 2% on strong Q1; board approves ₹250cr capex for AlF₃ plant - Moneycontrol.com"
    ],
    "name": "Paradeep Phosphates Ltd."
   },
@@ -8263,7 +8247,11 @@
    "buy": false,
    "setup": null,
    "stop": 2033.68,
-   "news": [],
+   "news": [
+    "PHOENIXLTD Forecast — Price Target — Prediction for 2027 - TradingView",
+    "The Phoenix Mills Share Price Gains as Realty Context Builds - Univest",
+    "Phoenix Mills NSE:PHOENIXLTD Newspaper Notice Dec 2026 - Kalkine India"
+   ],
    "name": "Phoenix Mills Ltd."
   },
   {
@@ -9090,7 +9078,7 @@
    "stop": 1846.12,
    "news": [
     "SAI LIFE SCIENCES LIMITED Share Price - Live NSE: SAILIFE Stock Price & Chart - Upstox",
-    "Sai Life soars 10%, hits record high on strong Q2 earnings - Business Standard",
+    "Sai Life Science surges 8% in two days; stock hits new high in weak market - Business Standard",
     "SAILIFE Forecast — Price Target — Prediction for 2027 - TradingView"
    ],
    "name": "Sai Life Sciences Ltd."
@@ -9252,7 +9240,7 @@
    "news": [
     "SCI Land & Assets fined ₹14.23 lakh by BSE, NSE for board non-compliance - scanx.trade",
     "Shipping Corporation of India shares rally 9%; what is giving the stock a lift? - Upstox",
-    "Shipping Corporation of India Share Price: Buy or Sell - Univest"
+    "SCI, other shipping stocks rise up to 5% as US, Iran reach peace deal to reopen Strait of Hormuz - Moneycontrol.com"
    ],
    "name": "Shipping Corporation of India Ltd."
   },
@@ -9341,7 +9329,11 @@
    "buy": false,
    "setup": null,
    "stop": 3032.48,
-   "news": [],
+   "news": [
+    "Siemens Energy India (NSEI:ENRIN) Stock Forecast & Analyst Predictions - Simply Wall St",
+    "ENRIN Forecast — Price Target — Prediction for 2027 - TradingView",
+    "SIEMENS ENERGY INDIA LTD Share Price - Live NSE: ENRIN Stock Price & Chart - Upstox"
+   ],
    "name": "Siemens Energy India Ltd."
   },
   {
@@ -9638,7 +9630,7 @@
    "stop": 3860.4,
    "news": [
     "Should You Be Adding Sundaram Finance (NSE:SUNDARMFIN) To Your Watchlist Today? - Simply Wall St",
-    "Sundaram Finance Share Price Today - Sundaram Finance Ltd. Stock Price Live NSE/BSE - HDFC Sky",
+    "Sundaram Finance Share Price - Upstox",
     "SUNDARMFIN Share Price Today - Sundaram Finance on NSE/BSE - scanx.trade"
    ],
    "name": "Sundaram Finance Ltd."
@@ -9684,8 +9676,8 @@
    "stop": 32.67,
    "news": [
     "Suzlon Energy (NSEI:SUZLON) - Stock Analysis - Simply Wall St",
-    "Suzlon Stock Price Trades Nearly 40% Below 52-Week High as Wind Energy Firm Plans ₹200 Crore Capacity Expansion - Kotak Neo",
-    "Suzlon Energy deliveries, profit and wind project execution - Kalkine India"
+    "Suzlon Energy deliveries, profit and wind project execution - Kalkine India",
+    "Suzlon Shares jump 5%. Closes in green for third straight session - India Infoline"
    ],
    "name": "Suzlon Energy Ltd."
   },
@@ -9938,7 +9930,7 @@
    "news": [
     "TCS Share Price Jumps Over 4% as Nifty IT Hits Nearly 10-Month High Amid Strong Recovery in IT Stocks - Kotak Neo",
     "Tata Consultancy Services Ltd (TCS) Share Price Today, Live Chart and News - TechGraph",
-    "TCS shares jump over 5% after Q2 results; IT stocks rally, shrug off US visa curbs on AI, growth optimism - Moneycontrol.com"
+    "TCS share price surges 28% in October, hits over 7-month high; here's why - Business Standard"
    ],
    "name": "Tata Consultancy Services Ltd."
   },
@@ -10075,7 +10067,7 @@
    "stop": 313.08,
    "news": [
     "Tata Power Share Price Falls 1% Despite Strong Q1 Results - India Infoline",
-    "Tata Power Q2 FY27 results schedule out: Check date, time, share price trend and past performance - Upstox",
+    "Tata Power shares drop 4% after Singapore court dismisses $490 million arbitration challenge against Kleros Capital - Upstox",
     "Tata Power Company Ltd drops for fifth straight session - Business Standard"
    ],
    "name": "Tata Power Co. Ltd."
@@ -10211,7 +10203,11 @@
    "buy": false,
    "setup": null,
    "stop": 1441.92,
-   "news": [],
+   "news": [
+    "Tega Industries secures listing approval for 4.78 lakh preferential shares - scanx.trade",
+    "Tega Industries' (NSE:TEGA) Shareholders Have More To Worry About Than Only Soft Earnings - Simply Wall St",
+    "TEGA Forecast — Price Target — Prediction for 2027 - TradingView"
+   ],
    "name": "Tega Industries Ltd."
   },
   {
@@ -10417,7 +10413,7 @@
    "news": [
     "Jewellery Stocks Rally Ahead of US Fed Rate Decision; Titan, Kalyan Jewellers and PC Jeweller Gain - Kotak Neo",
     "Titan (NSEI:TITAN) Stock Forecast & Analyst Predictions - Simply Wall St",
-    "Titan shares jump 6% to hit 52-wk high as Q4 PAT soars 35% YoY, revenue 46% - Business Standard"
+    "Titan Company Ltd (TITAN) Share Price Today, Live Chart and News - TechGraph"
    ],
    "name": "Titan Company Ltd."
   },
@@ -10600,8 +10596,8 @@
    "stop": 22.79,
    "news": [
     "UCO Bank Share Price Today - UCO Bank Stock Price Live NSE/BSE - CNBC TV18",
-    "UCO Bank shares in spotlight as board approves raising foreign currency funds up to $1 billion - Upstox",
-    "UCO Bank Q1 Profit Rises 8 PC to Rs 656 Cr - HDFC Sky"
+    "UCO Bank (NSE:UCOBANK) Revises MCLR and Repo-Linked Benchmark Rates - Kalkine India",
+    "UCO Bank shares in spotlight as board approves raising foreign currency funds up to $1 billion - Upstox"
    ],
    "name": "UCO Bank"
   },
@@ -10736,7 +10732,11 @@
    "buy": false,
    "setup": null,
    "stop": 1213.36,
-   "news": [],
+   "news": [
+    "United Breweries Share Price Rallies after Q2 Profit Jumps 191% to ₹135 Crore and Premium Sales Rise - Kotak Neo",
+    "UBL Forecast — Price Target — Prediction for 2027 - TradingView",
+    "United Breweries falls 5% post Q4 as Iran war raises profitability concerns - Business Standard"
+   ],
    "name": "United Breweries Ltd."
   },
   {
@@ -10940,7 +10940,7 @@
    "setup": null,
    "stop": 11.25,
    "news": [
-    "Vodafone Idea Share Price Jumps Over 5% Intraday Following ICRA Rating Action on ₹5,000 Crore NCDs - Kotak Neo",
+    "IDEA Futures – Live Price Quote, Chart, OI & Performance - Kotak Neo",
     "Vodafone Idea (NSEI:IDEA) Stock Forecast & Analyst Predictions - Simply Wall St",
     "NSE Stocks: Vodafone Idea, PC Jeweller, Anlon in Focus - HDFC Sky"
    ],
@@ -10986,7 +10986,7 @@
    "setup": null,
    "stop": 2209.02,
    "news": [
-    "Waaree Energies Limited Just Missed Earnings - But Analysts Have Updated Their Models - Simply Wall St",
+    "Waaree Energies (NSEI:WAAREEENER) Stock Could Trade At A Discount On Cash Flow - Simply Wall St",
     "Waaree Energies Ltd (NSE: WAAREEENER) Approves Indosolar Merger With 1:11 Share Swap Ratio - Kalkine India",
     "Waaree Energies Ltd. Share Price Today - Waaree Energies Ltd. Stock Price Live NSE/BSE - CNBC TV18"
    ],
@@ -11079,8 +11079,8 @@
    "stop": 190.26,
    "news": [
     "Wipro Share Price Falls Nearly 2% as Nifty IT Index Slumps 2.5%: Key Reasons Behind the Decline - Kotak Neo",
-    "BSE to replace Wipro in India's benchmark Nifty 50 index - Reuters",
-    "Wipro Shares Drop 5% on Buyback Record Date - Equitypandit"
+    "Wipro (NSE:WIPRO) Allots Shares Under 2004, 2007 and 2024 Employee Stock Plans - Kalkine India",
+    "BSE to replace Wipro in India's benchmark Nifty 50 index - Reuters"
    ],
    "name": "Wipro Ltd."
   },
@@ -11124,9 +11124,9 @@
    "setup": null,
    "stop": 16.55,
    "news": [
-    "YES Bank Share Price Crashes 20% After Supreme Court Ruling On ₹8,415 Crore AT1 Bonds - Kotak Neo",
     "YESBANK Forecast — Price Target — Prediction for 2027 - TradingView",
-    "Yes Bank (NSE: YESBANK): Bank Funding and Loan Portfolio Quality - Kalkine India"
+    "Yes Bank (NSE: YESBANK): Bank Funding and Loan Portfolio Quality - Kalkine India",
+    "Stocks to watch: Urban Company, BSE, Tata group, HZL, YES Bank, IHCL - Business Standard"
    ],
    "name": "Yes Bank Ltd."
   },
@@ -11170,8 +11170,8 @@
    "setup": null,
    "stop": 63.81,
    "news": [
-    "ZEEL tanks 15% as Chandra's insolvency resolution plan faces fresh hurdle - Business Standard",
     "ZEEL Forecast — Price Target — Prediction for 2027 - TradingView",
+    "ZEEL shares jump 6% on securing broadcast rights for FIFA World Cup 2026 - Business Standard",
     "ZEE Entertainment shares plunge nearly 17% after SEBI directive; here is what you need to know - Upstox"
    ],
    "name": "Zee Entertainment Enterprises Ltd."
