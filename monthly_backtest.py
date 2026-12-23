@@ -1,6 +1,6 @@
 import io, requests, pandas as pd, yfinance as yf
 
-u = "https://niftyindices.com/IndexConstituent/ind_nifty500list.csv"
+u = "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"
 r = requests.get(u, headers={"User-Agent": "Mozilla/5.0"}, timeout=30)
 r.raise_for_status()
 syms = [s + ".NS" for s in pd.read_csv(io.StringIO(r.text))["Symbol"]]
